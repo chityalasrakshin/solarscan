@@ -48,7 +48,7 @@ def weather(settings, year):
     return frame
 
 
-def hourly_specific_yield(settings, frame):
+def hourly_specific_yield(settings, frame, stages=None):
     lat, lon = settings["latitude"], settings["longitude"]
     sun = pvlib.solarposition.get_solarposition(frame.index, lat, lon)
     plane = pvlib.irradiance.get_total_irradiance(
@@ -58,11 +58,16 @@ def hourly_specific_yield(settings, frame):
     temperature = pvlib.temperature.faiman(plane, frame.T2M, frame.WS10M)
     dc = pvlib.pvsystem.pvwatts_dc(plane, temperature, 1000, settings["gamma_per_c"])
     efficiency = settings["inverter_efficiency"]
-    ac = pvlib.inverter.pvwatts(dc * (1 - pvlib.pvsystem.pvwatts_losses(shading=settings["additional_shading_percent"]) / 100),
+    net_dc = dc * (1 - pvlib.pvsystem.pvwatts_losses(shading=settings["additional_shading_percent"]) / 100)
+    ac = pvlib.inverter.pvwatts(net_dc,
                                 1000 / (settings["dc_ac_ratio"] * efficiency),
                                 eta_inv_nom=efficiency)
     if not np.isfinite(ac).all():
         raise ValueError("Non-finite hourly generation")
+    if stages is not None:
+        stages.update(ghi_kwh_m2=frame.ALLSKY_SFC_SW_DWN.sum() / 1000,
+                      plane_kwh_m2=plane.sum() / 1000, dc_kwh_per_kwp=dc.sum() / 1000,
+                      net_dc_kwh_per_kwp=net_dc.sum() / 1000, ac_kwh_per_kwp=ac.sum() / 1000)
     return ac / 1000  # one-hour intervals, normalized to 1 kWp DC
 
 
@@ -96,8 +101,10 @@ def run(config):
     roofs = gpd.read_file(out / "roof_assessment.geojson")
     annual = {}
     monthly = []
+    stages = {}
     for year in settings["years"]:
-        hourly = hourly_specific_yield(settings, weather(settings, year))
+        stages[year] = {}
+        hourly = hourly_specific_yield(settings, weather(settings, year), stages[year])
         annual[year] = hourly.sum()
         local_month = hourly.index.tz_convert(cfg["roof"]["timezone"]).month
         monthly.append(hourly.groupby(local_month).sum())
@@ -107,7 +114,8 @@ def run(config):
     results = building_generation(roofs, list(annual.values()), settings["area_m2_per_kwp"],
                                   cfg["grid"]["average_kg_co2_per_kwh"])
     results.to_file(out / "generation.geojson", driver="GeoJSON", index=False)
-    report = dict(ward=cfg["ward"]["name"], longitude=probe.x, latitude=probe.y,
+    report = dict(ward=cfg["ward"]["name"], boundary_label=cfg["ward"]["boundary_label"],
+                  annual_energy_stages=stages, longitude=probe.x, latitude=probe.y,
                   annual_kwh_per_kwp=annual, mean_kwh_per_kwp=mean, atlas_kwh_per_kwp=reference,
                   monthly_mean_kwh_per_kwp=pd.concat(monthly, axis=1).mean(axis=1).tolist(),
                   difference_kwh_per_kwp=error, difference_percent=100*error/reference)

@@ -47,10 +47,14 @@ def assess(roof, scenario, monthly_yield, cfg):
     pending = pd.isna(roof.capacity_kwp)
     available = roof.capacity_ceiling_kwp if pending else roof.capacity_kwp
     use = getattr(roof, "building_use", "unknown")
-    eligible = getattr(roof, "cfa_eligible", False) == True
+    if pd.isna(use):
+        use = "unknown"
+    eligibility = getattr(roof, "cfa_eligible", False)
+    eligible = pd.notna(eligibility) and eligibility == True
     row = dict(building_id=roof.building_id, building_use=use, scenario=scenario["name"],
                capacity_kwp=roof.capacity_kwp, capacity_ceiling_kwp=roof.capacity_ceiling_kwp,
                sizing_basis="unobstructed_ceiling" if pending else "expected",
+               tariff_assumption="domestic" if use in ("residential", "unknown") else "inapplicable",
                monthly_load_kwh=scenario["monthly_kwh"], target_kwp=scenario["target_kwp"],
                gruha_jyothi_zero_bill=scenario.get("gruha_jyothi_zero_bill", False),
                subsidy_inr=0, payback_years=None)
@@ -96,6 +100,7 @@ def run(config):
     if report["ward"] != cfg["ward"]["name"]:
         raise ValueError("Generation ward differs from config")
     rows = scenarios(gpd.read_file(out / "generation.geojson"), report["monthly_mean_kwh_per_kwp"], cfg)
+    rows["boundary_label"] = cfg["ward"]["boundary_label"]
     rows.to_csv(out / "payback.csv", index=False)
     print(rows.groupby(["scenario", "status"]).size().unstack(fill_value=0).to_string())
     print(f"Buildings {rows.building_id.nunique()}, scenario rows {len(rows)}, ranked {rows.payback_rank.count()}")

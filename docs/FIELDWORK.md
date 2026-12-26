@@ -22,3 +22,19 @@ Count overlaps once and enter obstructed_inset_m2. Enter zero only after
 confirming an unobstructed inset. Exclude transient shadows from this measure.
 Retain your dimensioned sketch with the building ID. Use the completed copy
 of calibration_template.csv as the calibration input.
+
+## When an assigned roof cannot be surveyed
+
+Record the original ID, date and reason in your field log before visiting an
+alternate (for example, denied access or an outline covering multiple buildings).
+Use the paired reserve in `data/processed/survey_reserves.csv`. The rebuild
+draws it from the same eligible size group and assigns it exclusively to the
+same survey purpose. Select replacements before inspecting model errors or
+measuring obstruction. Keep calibration and validation observations separate.
+
+In the working copy, add an `assigned_id` column with the original ID. For
+a replacement, enter its actual ID in `building_id`, copy its coordinates,
+and record the reason in `notes`. Measure the actual roof. If the reserve
+also fails, log both attempts and leave that slot pending for a revised
+sampling plan. Retain the blank templates and the field log. Report any
+nonresponse and substitutions alongside eventual validation metrics.

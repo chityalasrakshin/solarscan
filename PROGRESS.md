@@ -158,3 +158,59 @@ Verified unique building/scenario pairs in the written CSV. Tests cover both
 sides of each domestic slab transition, fractional CFA, and hand-calculated
 paybacks at 1, 2, 3 and 5 kWp. [Rebuild instructions](README.md) and
 [financial assumptions](docs/ASSUMPTIONS.md). Stopped after Phase 4.
+
+## Phase 4 audit complete
+
+On 2026-12-26 the FY 2026–27 domestic energy, fixed and customer schedules,
+Directive 22 on net consumption, the monthly surplus proceeding, and the
+individual residential CFA guidelines matched the configured financial rates.
+Hand calculations cover zero and both sides of all six slab boundaries,
+and 1, 2, 2.5, 3 and 5 kWp. Tests also check retained charges at net zero,
+monthly surplus, annualization, zero-bill sensitivity, ties and exclusion
+of unrankable rows. [Calculation evidence and official sources](docs/ASSUMPTIONS.md#phase-4-audit-evidence-2026-12-26).
+
+Fixed handling of missing account evidence. The export labels the domestic
+tariff assumption. Known non-domestic and unknown-use accounts receive zero
+residential CFA. All four real-data scenarios have the configured load,
+target size and zero-bill flag, with unique inventory joins. Uncalibrated
+positive areas, expected capacity, expected energy and expected emissions
+remain blank. All numeric paybacks in this rebuild use the modelled ceiling.
+
+Rebuilt from the repository root in README order using the cached pinned
+footprints and POWER responses and the online Google height tile. Selected
+output lines from the commands follow.
+
+~~~text
+> uv sync --locked
+Resolved 35 packages in 3ms
+Checked 28 packages in 5ms
+> uv run --locked python src/solarscan/footprints.py
+"retained": 1967
+> uv run --locked python src/solarscan/roofs.py
+Buildings 1967, positive heights 1856, defaulted 111, sun positions 12
+needs_calibration    1966
+zero_area               1
+> uv run --locked python src/solarscan/generation.py
+Specific yield 1334.57, Atlas 1588, difference -253.43 kWh/kWp/year (-15.96%)
+Buildings 1967, awaiting calibration 1966
+> uv run --locked python src/solarscan/payback.py
+status         ceiling_only  unsuitable
+scenario
+high                   1913          54
+low                    1913          54
+low_zero_bill          1913          54
+medium                 1913          54
+Buildings 1967, scenario rows 7868, ranked 0
+> uv run --locked pytest -q
+33 passed in 2.53s
+~~~
+
+Verified historical boundary labels in the preview and exported layers,
+48 distinct same-stratum reserve assignments and blank primary templates.
+Human fieldwork requires 24 calibration roofs and a separate 24 validation
+roofs. Record inaccessible roofs and use their assigned reserves as described
+in the [field guide](docs/FIELDWORK.md). Actual household bills, CFA eligibility,
+installation costs, metered yield and roof accuracy remain unverified.
+The [yield investigation](docs/ASSUMPTIONS.md#investigating-the-atlas-yield-gap)
+quantifies conversion losses and sensitivity to the weather inputs. The full
+Atlas difference remains unattributed. Stopped before Phase 5.

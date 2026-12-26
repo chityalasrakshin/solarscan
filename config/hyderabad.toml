@@ -54,6 +54,7 @@ monthly_charge_inr = [40, 70, 90, 100, 120, 140, 160]
 
 [ward]
 name = "Ward 98 Ameerpet"
+boundary_label = "Historical GHMC 150-ward scheme (2018 DataMeet snapshot)"
 boundary_url = "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/361039ef71dfab9b99f052eaee7f69ffaf58fb00/Hyderabad/ghmc-wards.geojson"
 boundary_sha256 = "3fdfef8e787ed543d816fee36a6097c350c4dff2423aae7fa203bb49cbd6edc2"
 tile_url = "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=India/quadkey=123301331/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz"

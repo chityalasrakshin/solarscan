@@ -142,11 +142,13 @@ def build(config):
     crs = cfg["geography"]["metric_crs"]
     boundary = selected.to_crs(crs).geometry.iloc[0]
     buildings, counts = clean(frame.to_crs(crs), boundary, ward)
+    selected["boundary_label"] = ward["boundary_label"]
+    buildings["boundary_label"] = ward["boundary_label"]
     selected.to_file(out / "ward.geojson", driver="GeoJSON", index=False)
     buildings.to_crs(4326).to_file(out / "footprints.geojson", driver="GeoJSON", index=False)
-    report = json.dumps({"ward": ward["name"], **counts}, indent=2)
+    report = json.dumps({"ward": ward["name"], "boundary_label": ward["boundary_label"], **counts}, indent=2)
     (out / "cleaning.json").write_text(report + "\n", encoding="utf-8")
-    preview(out / "preview.html", ward["name"], boundary, buildings)
+    preview(out / "preview.html", f"{ward['name']} — {ward['boundary_label']}", boundary, buildings)
     print(report)
 
 

@@ -34,8 +34,34 @@ def test_payback_by_hand(size, cost, subsidy, monthly_savings, monthly_export):
     row = assess(roof, case, [100] * 12, CFG)
     assert row["benchmark_cost_inr"] == cost
     assert row["subsidy_inr"] == subsidy
+    assert row["annual_bill_savings_inr"] == pytest.approx(12 * monthly_savings)
+    assert row["annual_export_inr"] == pytest.approx(12 * monthly_export)
     assert row["payback_years"] == pytest.approx((cost - subsidy) / (12 * (monthly_savings + monthly_export)))
     assert capital_cost(size, "commercial", True, CFG)[1] == 0
+
+
+@pytest.mark.parametrize("use,eligibility,status", [
+    ("commercial", True, "requires_non_domestic_tariff"), ("unknown", True, "assessed"),
+    (pd.NA, True, "assessed"), ("residential", pd.NA, "assessed"),
+])
+def test_account_evidence(use, eligibility, status):
+    roof = SimpleNamespace(building_id="a", capacity_kwp=1, capacity_ceiling_kwp=2,
+                           building_use=use, cfa_eligible=eligibility)
+    row = assess(roof, CFG["payback"]["scenario"][0], [100] * 12, CFG)
+    assert row["status"] == status
+    assert row["subsidy_inr"] == 0
+    if use is not pd.NA and use == "commercial":
+        assert row["payback_years"] is None
+        assert row["tariff_assumption"] == "inapplicable"
+
+
+def test_zero_bill_surplus_only():
+    roof = SimpleNamespace(building_id="a", capacity_kwp=float("nan"), capacity_ceiling_kwp=2)
+    zero = next(case for case in CFG["payback"]["scenario"] if case["name"] == "low_zero_bill")
+    row = assess(roof, zero, [120] * 12, CFG)
+    assert (row["sizing_basis"], row["status"]) == ("unobstructed_ceiling", "ceiling_only")
+    assert row["annual_bill_savings_inr"] == 0
+    assert row["annual_export_inr"] == pytest.approx(20 * 12 * 2.57)
 
 
 def test_ranking_and_conditional_rows():

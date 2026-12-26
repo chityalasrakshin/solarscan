@@ -56,9 +56,21 @@ def samples(roofs, settings, folder):
     ordered["size_group"] = pd.qcut(np.arange(len(ordered)), settings["sample_strata"], labels=False)
     n = settings["per_stratum_per_set"]
     chosen = ordered.groupby("size_group").sample(n=2*n, random_state=settings["sample_seed"])
+    remaining = ordered.drop(chosen.index).sample(frac=1, random_state=settings["sample_seed"])
+    reserves = remaining.groupby("size_group").head(2*n).copy()
+    reserve_points = reserves.representative_point().to_crs(4326)
     points = chosen.representative_point().to_crs(4326)
     chosen = chosen.assign(latitude=points.y, longitude=points.x)
     validation = chosen.groupby("size_group").cumcount() < n
+    primary = chosen.assign(purpose=np.where(validation, "validation", "calibration"),
+                            slot=chosen.groupby("size_group").cumcount())
+    alternate = reserves.assign(slot=reserves.groupby("size_group").cumcount(),
+                                latitude=reserve_points.y, longitude=reserve_points.x)
+    replacements = primary[["building_id", "size_group", "slot", "purpose"]].rename(
+        columns={"building_id": "assigned_id"}).merge(
+        alternate[["building_id", "size_group", "slot", "latitude", "longitude"]].rename(
+            columns={"building_id": "reserve_id"}), on=["size_group", "slot"], how="left")
+    replacements.to_csv(ROOT / "data/processed/survey_reserves.csv", index=False)
     folder.mkdir(parents=True, exist_ok=True)
     for name, mask, fields in [
         ("hand_measurements", validation, ["measured_roof_m2"]),
@@ -73,15 +85,23 @@ def samples(roofs, settings, folder):
             if any(existing[field].ne("").any() for field in [*fields, "survey_date", "notes"]):
                 raise ValueError(f"Move the completed field sheet to a separate file before rebuilding: {path}")
         group.to_csv(path, index=False)
-    return set(chosen.loc[~validation, "building_id"])
+    calibration = replacements.loc[replacements.purpose == "calibration"]
+    return dict(zip(calibration.assigned_id, calibration.reserve_id))
 
 
 def obstruction_fraction(path, allowed):
     if path is None:
         return None
     rows = pd.read_csv(path)
-    if set(rows.building_id) != allowed or rows.building_id.duplicated().any():
+    assigned = rows.get("assigned_id", rows.building_id).fillna(rows.building_id)
+    if set(assigned) != set(allowed) or assigned.duplicated().any() or rows.building_id.duplicated().any():
         raise ValueError("Expected exactly the assigned calibration buildings")
+    changed = rows.building_id != assigned
+    if changed.any() and (
+        not rows.loc[changed, "building_id"].eq(assigned[changed].map(allowed)).all()
+        or "notes" not in rows or rows.loc[changed, "notes"].astype("string").fillna("").str.strip().eq("").any()
+    ):
+        raise ValueError("Use the paired calibration reserve and document the replacement reason")
     area, blocked = rows.measured_inset_m2, rows.obstructed_inset_m2
     if not (np.isfinite(area) & np.isfinite(blocked) & (area > 0) &
             blocked.between(0, area)).all():

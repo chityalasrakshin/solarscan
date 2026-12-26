@@ -72,3 +72,10 @@ selecting one scenario. Compare the four scenarios using `monthly_load_kwh`,
 `scenario_system_kwp`, annual bill savings, surplus earnings and simple
 payback years. Check `sizing_basis` and `status` before using a result.
 Only assessed rows have a payback rank. [Scenario definitions](docs/ASSUMPTIONS.md)
+
+The Ameerpet outputs use the historical GHMC 150-ward scheme from the 2018
+DataMeet snapshot. `low`, `medium` and `high` describe monthly household
+load. `low_zero_bill` assumes the same low load with an eligible Gruha Jyothi
+account. For unknown-use buildings each is a hypothetical domestic account.
+Rows marked `ceiling_only` use a modelled upper limit on capacity while
+obstruction calibration is pending. The payback itself can move either way.

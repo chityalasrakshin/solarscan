@@ -137,3 +137,63 @@ shows the payback conditional on the unobstructed capacity ceiling and flags
 the sizing basis. A ceiling-based payback is neither a measured value nor a
 bound on payback years. Rank expected-capacity simple paybacks within each
 load scenario, shortest first, sharing ranks across ties.
+
+## Phase 4 audit evidence, 2026-12-26
+
+The ward label identifies the historical GHMC 150-ward scheme in the 2018
+DataMeet snapshot. The preview, ward and building layers, cleaning and yield
+reports, and payback export carry this vintage. The reserve draw uses the
+existing field seed and size strata after removing all primary assignments.
+[Boundary provenance](SOURCES.md#historical-ward-identity) and [survey protocol](FIELDWORK.md).
+
+For the configured 3 kW account, these hand-calculated monthly base bills
+include energy, fixed and customer charges. Each pair shows the last whole
+kWh of a band and the first of the next band.
+
+| Billed kWh | Total INR | Billed kWh | Total INR |
+| ---: | ---: | ---: | ---: |
+| 50 | 167.50 | 51 | 200.60 |
+| 100 | 352.50 | 101 | 464.80 |
+| 200 | 940.00 | 201 | 1,157.70 |
+| 300 | 1,920.00 | 301 | 1,949.00 |
+| 400 | 2,840.00 | 401 | 2,869.50 |
+| 800 | 6,660.00 | 801 | 6,810.00 |
+
+At zero net import the ordinary domestic scenario retains INR 30 fixed and
+INR 40 customer charges. At 801 kWh the fixed charge is 3 × 50 = INR 150.
+At 201 kWh the energy charge is 200 × 5.10 + 1 × 7.70 = INR 1,027.70.
+The remaining monthly surplus earns INR 2.57/kWh. With 200 kWh load and
+300 kWh generation each month, the ordinary scenario saves INR 870 and earns
+INR 257 per month. For an eligible 3 kWp installation this gives
+(145,000 − 78,000) / (12 × 1,127) = 4.95 years. Eligible CFA at 1, 2,
+2.5, 3 and 5 kWp is INR 30,000, 60,000, 69,000, 78,000 and 78,000.
+[TGERC retail order, §4.2.4, customer charges and Directive 22](https://tgsouthernpower.org/api/tariff/orders/68/document),
+[TGERC settlement proceeding](https://www.tgerc.telangana.gov.in/file_upload/uploads/Regulations/Final/tserc/2025/Proceeding%20Solar.pdf)
+and [MNRE residential CFA schedule](https://mnre.gov.in/static/uploads/2025/07/fa89c9df8a171d9bfb30e3c7124fd12e.pdf#page=6).
+
+### Investigating the Atlas yield gap
+
+For the same Ameerpet point, the three-year mean annual POWER horizontal
+irradiation is 1,831.52 kWh/m². The production transposition gives
+1,717.45 kWh/m² on the configured panel plane. For 1 kWp, temperature-adjusted
+DC is 1,574.27 kWh, DC after system losses is 1,394.52 kWh and inverter AC is
+1,334.57 kWh. The generation rebuild records these stages by year. The sum
+of the twelve mean monthly AC yields agrees with the annual mean.
+
+One identifiable contributor is disagreement among the input irradiance
+components. Summing DHI + DNI × max(0, cos(apparent zenith)) at the model's
+hourly midpoints gives 163.43, 152.25 and 162.79 kWh/m² less than reported
+horizontal irradiation in 2022, 2023 and 2024, respectively. As a sensitivity
+check, recomputing diffuse as max(0, GHI − horizontal direct) with the same
+weather and equipment gives 1,460.55, 1,481.13 and 1,414.52 kWh/kWp.
+The resulting mean of 1,452.06 still falls below the Atlas value of 1,588.
+Production retains the supplied POWER components. Roof area, subsidy and
+survey measurements do not enter this per-kWp calculation.
+
+The Atlas raster represents a long-term, optimum-tilt system using Solargis
+resource data. SolarScan uses three POWER years, latitude tilt and PVWatts.
+The sensitivity identifies dependence on the irradiance inputs. Attributing
+the full discrepancy would require comparable weather and system assumptions
+or metered generation. No Atlas-based correction was fitted.
+[Atlas technical report, Tables 3.4–3.5](https://documents1.worldbank.org/curated/en/529431592893043403/pdf/Global-Solar-Atlas-2-0-Technical-Report.pdf#page=30)
+and [weather and pixel provenance](SOURCES.md#phase-3-yield-inputs).
