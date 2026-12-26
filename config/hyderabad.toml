@@ -85,3 +85,28 @@ dc_ac_ratio = 1.2
 inverter_efficiency = 0.96
 additional_shading_percent = 0
 
+
+[payback]
+minimum_system_kwp = 1.0
+contracted_load_kw = 3.0
+
+[[payback.scenario]]
+name = "low"
+monthly_kwh = 100
+target_kwp = 1
+
+[[payback.scenario]]
+name = "low_zero_bill"
+monthly_kwh = 100
+target_kwp = 1
+gruha_jyothi_zero_bill = true
+
+[[payback.scenario]]
+name = "medium"
+monthly_kwh = 250
+target_kwp = 2
+
+[[payback.scenario]]
+name = "high"
+monthly_kwh = 400
+target_kwp = 3

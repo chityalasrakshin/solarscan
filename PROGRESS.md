@@ -130,3 +130,31 @@ The inventory retains all 1,967 IDs. One roof has zero usable area. On the
 remaining roofs expected kWp, annual kWh and avoided kg CO2 await the 24
 assigned obstruction-calibration measurements. Scenario bounds are available.
 Rebuild instructions are in README.md. Stopped after Phase 3.
+
+## Phase 4 complete
+
+The Ameerpet run on 2026-12-26 compared four domestic-account scenarios.
+Each uses monthly net settlement with the FY 2026-27 base tariff. The inventory
+has no confirmed residential CFA eligibility, so every row has zero subsidy.
+The four scenarios share the same 54 roofs below the 1 kWp project minimum.
+The remaining 1,913 roofs have conditional estimates using the unobstructed
+capacity ceiling. Expected-capacity rankings await field calibration.
+
+~~~text
+> uv run --locked python src/solarscan/payback.py
+status         ceiling_only  unsuitable
+scenario
+high                   1913          54
+low                    1913          54
+low_zero_bill          1913          54
+medium                 1913          54
+Buildings 1967, scenario rows 7868, ranked 0
+
+> uv run --locked pytest -q
+27 passed in 2.66s
+~~~
+
+Verified unique building/scenario pairs in the written CSV. Tests cover both
+sides of each domestic slab transition, fractional CFA, and hand-calculated
+paybacks at 1, 2, 3 and 5 kWp. [Rebuild instructions](README.md) and
+[financial assumptions](docs/ASSUMPTIONS.md). Stopped after Phase 4.

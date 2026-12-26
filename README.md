@@ -57,3 +57,18 @@ The command writes per-building technical roof potential in `data/processed/gene
 and the annual specific yields and Atlas comparison in `data/processed/yield_comparison.json`.
 For another ward, supply `--config PATH` with a reference pixel value and coordinates
 inside that ward. After field calibration, rerun roof exposure and then generation.
+
+## Phase 4 payback
+
+From the repository root, rebuild the monthly yield profile and scenario table.
+
+```powershell
+uv run --locked python src/solarscan/generation.py
+uv run --locked python src/solarscan/payback.py
+```
+
+Join `data/processed/payback.csv` to the inventory on `building_id` after
+selecting one scenario. Compare the four scenarios using `monthly_load_kwh`,
+`scenario_system_kwp`, annual bill savings, surplus earnings and simple
+payback years. Check `sizing_basis` and `status` before using a result.
+Only assessed rows have a payback rank. [Scenario definitions](docs/ASSUMPTIONS.md)

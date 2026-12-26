@@ -104,3 +104,36 @@ The source register gives the pixel lookup. The Atlas uses its own multi-year
 resource data and system model. Its hosted layer covers years through 2024.
 The comparison measures model disagreement under different weather periods
 and system assumptions. [Atlas methodology](https://globalsolaratlas.info/support/methodology)
+
+## Phase 4 payback scenarios
+
+Sources checked 2026-12-26. The project uses illustrative monthly domestic
+loads of 100, 250 and 400 kWh with target sizes of 1, 2 and 3 kWp. A 1 kWp
+minimum represents the smallest system considered in this comparison. The
+3 kW contracted load is held constant across bills and permits all three
+target sizes. These choices describe a single hypothetical household account
+per scenario. Consumption, account type and sanctioned load require field
+confirmation. [PIB residential sizing guidance](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012168)
+
+Each month uses the mean modelled AC yield for that local calendar month
+over the Phase 3 weather years. Monthly load minus generation determines
+net import or surplus. Apply the LT-I schedule to net imports, retaining
+fixed and customer charges at zero units. Only the remaining surplus earns
+the configured settlement rate. The low-load sensitivity includes an
+already eligible Gruha Jyothi household whose pre- and post-solar base bills
+are both zero. That case can earn only surplus revenue. Other cases assume
+no Gruha Jyothi benefit. The base tariff excludes electricity duty and
+separate fuel adjustments under section 4.1.2. The simple-payback model
+holds this tariff and the benchmark cost basis constant and excludes
+financing, maintenance, panel degradation and future rate changes.
+[TGERC retail order, sections 3.30, 4.1 and 4.2](https://tgsouthernpower.org/api/tariff/orders/68/document)
+and [Telangana Gruha Jyothi](https://mulugu.telangana.gov.in/scheme/gruha-jyothi/).
+
+All current footprints have unknown use. Domestic bill comparisons for these
+roofs are conditional on domestic service. Assign zero CFA unless residential
+use and individual CFA eligibility are both confirmed. Known non-domestic
+uses require a separate tariff. For roofs awaiting calibration, the output
+shows the payback conditional on the unobstructed capacity ceiling and flags
+the sizing basis. A ceiling-based payback is neither a measured value nor a
+bound on payback years. Rank expected-capacity simple paybacks within each
+load scenario, shortest first, sharing ranks across ties.

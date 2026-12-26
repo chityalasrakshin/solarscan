@@ -48,7 +48,7 @@ def weather(settings, year):
     return frame
 
 
-def specific_yield(settings, frame):
+def hourly_specific_yield(settings, frame):
     lat, lon = settings["latitude"], settings["longitude"]
     sun = pvlib.solarposition.get_solarposition(frame.index, lat, lon)
     plane = pvlib.irradiance.get_total_irradiance(
@@ -63,7 +63,11 @@ def specific_yield(settings, frame):
                                 eta_inv_nom=efficiency)
     if not np.isfinite(ac).all():
         raise ValueError("Non-finite hourly generation")
-    return ac.sum() / 1000  # one-hour intervals, normalized to 1 kWp DC
+    return ac / 1000  # one-hour intervals, normalized to 1 kWp DC
+
+
+def specific_yield(settings, frame):
+    return hourly_specific_yield(settings, frame).sum()
 
 
 def building_generation(roofs, yields, area_per_kwp, grid_factor):
@@ -90,7 +94,13 @@ def run(config):
     if ward.name.tolist() != [cfg["ward"]["name"]] or not ward.geometry.iloc[0].covers(probe):
         raise ValueError("Expected the configured ward and a benchmark point inside it")
     roofs = gpd.read_file(out / "roof_assessment.geojson")
-    annual = {year: specific_yield(settings, weather(settings, year)) for year in settings["years"]}
+    annual = {}
+    monthly = []
+    for year in settings["years"]:
+        hourly = hourly_specific_yield(settings, weather(settings, year))
+        annual[year] = hourly.sum()
+        local_month = hourly.index.tz_convert(cfg["roof"]["timezone"]).month
+        monthly.append(hourly.groupby(local_month).sum())
     reference = settings["atlas_kwh_per_kwp"]
     mean = np.mean(list(annual.values()))
     error = mean - reference
@@ -99,6 +109,7 @@ def run(config):
     results.to_file(out / "generation.geojson", driver="GeoJSON", index=False)
     report = dict(ward=cfg["ward"]["name"], longitude=probe.x, latitude=probe.y,
                   annual_kwh_per_kwp=annual, mean_kwh_per_kwp=mean, atlas_kwh_per_kwp=reference,
+                  monthly_mean_kwh_per_kwp=pd.concat(monthly, axis=1).mean(axis=1).tolist(),
                   difference_kwh_per_kwp=error, difference_percent=100*error/reference)
     (out / "yield_comparison.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"Specific yield {mean:.2f}, Atlas {reference}, difference {error:+.2f} kWh/kWp/year ({100*error/reference:+.2f}%)")
