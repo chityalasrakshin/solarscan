@@ -235,3 +235,30 @@ In each scenario 1,913 roofs have conditional estimates pending obstruction
 calibration and 54 fall below the minimum system size. Household consumption
 is scenario-based. Homeowner comprehension has yet to be field-tested.
 Stopped after Phase 5.
+
+## Phase 6 complete
+
+The static MapLibre explorer serves the historical Ameerpet ward locally.
+It includes footprint selection, ID search, scenario-specific payback
+colours, bilingual homeowner details, ranked roofs and full-ward downloads.
+[Local launch instructions](README.md#explore-the-ward)
+
+Real-data acceptance on 2026-12-26:
+
+~~~text
+> uv run --locked python src/solarscan/webmap.py
+Buildings 1967, scenarios 4, exported rows 7868
+Technical potential totals {'capacity_kwp': None, 'annual_kwh_expected': None, 'avoided_kg_co2_expected': None, 'capacity_ceiling_kwp': 80625.00323223864, 'annual_kwh_high': 110342524.90291917, 'avoided_kg_co2_high': 74481204.30947044}
+> uv run --locked pytest -q
+44 passed in 3.31s
+~~~
+
+Checked the written CSV and GeoJSON for each scenario against the generation
+inventory. All 1,967 IDs and geometries matched, and the ward totals equalled
+the per-roof sums. Expected totals await field calibration. In each scenario
+1,913 roofs have conditional paybacks and none qualify for ranking.
+
+Headless Edge verified the 390 px layout without horizontal overflow, a
+touch selection of ms-123301331-17243, ID search, Telugu text, scenario
+switching and both downloads. Physical-device usability and household
+comprehension remain unmeasured. Stopped after Phase 6.

@@ -25,3 +25,11 @@ Phase 0 installed the unmodified pvlib 0.16.2 wheel from PyPI. The wheel and
 its dependency hashes are pinned in uv.lock. Its LICENSE and AUTHORS.md remain
 in the installed distribution. The setup test exercises its solar-position API.
 MapLibre integration and distribution notices are scheduled for Phase 6.
+
+Phase 6 integrated the approved MapLibre GL JS 6.23.1 distribution at the
+reviewed commit above. The npm archive had SHA-1
+`55a13d00794d0ebd8bd331cc7017500427769677` and its registry gitHead
+matched the approved revision. The browser module, shared module, worker,
+stylesheet and full LICENSE.txt are stored unmodified under
+`web/vendor/maplibre/`. SolarScan supplies its own map style and controls.
+[Published package](https://registry.npmjs.org/maplibre-gl/6.23.1)

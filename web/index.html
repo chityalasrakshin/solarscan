@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SolarScan · Ward explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><b>☀ &nbsp;SolarScan</b><span>Rooftop solar explorer</span></header>
+<main>
+<h1 id="ward">Ward explorer</h1><p id="boundary"></p>
+<section aria-label="Full-roof technical potential"><h2>Ward solar potential</h2><p id="basis"></p><div id="totals"></div></section>
+<div class="workspace"><section class="atlas"><div class="toolbar">
+<label>Household scenario<select id="scenario"></select></label>
+<form id="search"><label>Find a building<input type="search" id="query" placeholder="Building ID or ending digits" required></label><button>Find</button></form>
+</div><p id="feedback" role="status">Loading ward data…</p>
+<div id="map" aria-label="Interactive roof map"></div><div class="legend"><strong>Simple payback</strong><span id="scale"></span><span>■ Grey · unavailable</span><button id="reset">Show whole ward</button></div>
+</section>
+<aside><h2>Building details</h2><p id="selection">Tap a roof or search its building ID.</p><dl id="facts"></dl>
+<div id="homeowner" hidden><label>Homeowner explanation<select id="language"><option value="english">English</option><option value="telugu">తెలుగు</option></select></label><p id="advice"></p></div>
+</aside></div>
+<section><h2>Top 50 by payback</h2><p id="rankNote"></p><ol id="ranking"></ol></section>
+<footer><div><strong>Download this scenario</strong> <a id="csv" download>CSV</a> <a id="geojson" download>GeoJSON</a></div>
+<small>Ward boundary adapted from DataMeet and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Clipped Microsoft building footprints · CDLA Permissive 2.0. Heights derived from Google Research Open Buildings Temporal · CC BY 4.0. Weather from NASA POWER. <a href="vendor/maplibre/LICENSE.txt">MapLibre notices</a></small></footer>
+</main><script type="module" src="app.js"></script></body></html>

@@ -92,3 +92,26 @@ Join `data/processed/recommendations.csv` to `payback.csv` on both `building_id`
 and `scenario`. The `english` and `telugu` columns are UTF-8 text. Each uses
 the corresponding payback row, rounding annual units and rupees to whole
 numbers for display. Generation requires no network access or API key.
+
+## Explore the ward
+
+After generating recommendations, build the map data and start the static
+server from the repository root.
+
+```powershell
+uv run --locked python src/solarscan/webmap.py
+uv run --locked python -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Open [the local explorer](http://127.0.0.1:8000/) in a WebGL2-capable browser.
+Tap a footprint or enter its ID or unique ending digits. Select a household
+scenario to update the map, homeowner explanation, ranking and downloads.
+Each CSV and geographic GeoJSON contains the full ward for that scenario.
+The map renderer, worker and data are served locally.
+
+The summary counts full roofs once regardless of household scenario.
+Expected totals require complete calibration coverage. Until then the
+cards show capacity ceilings and high annual generation and emissions
+estimates. Payback colours include conditional values, with the scale
+recomputed for each scenario. Only assessed roofs enter the top 50.
+Ties retain the pipeline rank and use building ID to order tied rows.

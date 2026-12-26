@@ -7,6 +7,7 @@ __pycache__/
 *.pem
 *.key
 node_modules/
+web/data/
 data/raw/*
 data/interim/*
 data/processed/*
