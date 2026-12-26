@@ -1,6 +1,6 @@
 # Phase 0A reuse review
 
-Reviewed 2026-12-26. The project owner approved all six decisions. Nothing was installed,
+Reviewed 2026-12-26. The project owner approved all six decisions. During the scan nothing was installed,
 copied, modified or executed from these repositories. The review used GitHub
 search, repository trees, manifests and selected source and test files at the
 linked revisions. Upstream test presence is evidence of engineering practice,
@@ -20,3 +20,8 @@ upstream source edits are proposed. Track installed versions and notices at
 integration. Test Hyderabad solar times and weather inputs in the modelling
 phases, and generated building GeoJSON and phone-width interaction in Phase 6.
 Source verification, ward coverage and field validation remain separate checks.
+
+Phase 0 installed the unmodified pvlib 0.16.2 wheel from PyPI. The wheel and
+its dependency hashes are pinned in uv.lock. Its LICENSE and AUTHORS.md remain
+in the installed distribution. The setup test exercises its solar-position API.
+MapLibre integration and distribution notices are scheduled for Phase 6.

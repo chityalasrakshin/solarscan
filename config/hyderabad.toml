@@ -1,0 +1,53 @@
+[geography]
+metric_crs = "EPSG:32644"
+
+[residential_cfa]
+first_band_kwp = 2
+last_eligible_kwp = 3
+first_band_inr_per_kwp = 30000
+second_band_inr_per_kwp = 18000
+maximum_inr = 78000
+
+[benchmark_cost]
+first_band_kwp = 2
+first_band_inr_per_kwp = 50000
+additional_inr_per_kwp = 45000
+
+[grid]
+average_kg_co2_per_kwh = 0.675
+reference_fy = "2025-26"
+
+[net_metering]
+surplus_inr_per_kwh = 2.57
+settlement_period = "billing period"
+
+[domestic_tariff]
+valid_from = 2026-04-01
+valid_to = 2027-03-31
+# Choose a category by total monthly consumption, then bill its incremental slabs.
+[[domestic_tariff.category]]
+name = "LT-I(A)"
+upper_kwh = 100
+slab_ends_kwh = [50, 100]
+rates_inr_per_kwh = [1.95, 3.10]
+
+[[domestic_tariff.category]]
+name = "LT-I(B)(i)"
+upper_kwh = 200
+slab_ends_kwh = [100, 200]
+rates_inr_per_kwh = [3.40, 4.80]
+
+[[domestic_tariff.category]]
+name = "LT-I(B)(ii)"
+# One more rate than endpoints means the final slab is open-ended.
+slab_ends_kwh = [200, 300, 400, 800]
+rates_inr_per_kwh = [5.10, 7.70, 9.00, 9.50, 10.00]
+
+[domestic_tariff.fixed]
+threshold_kwh = 800
+up_to_threshold_inr_per_kw_month = 10
+above_threshold_inr_per_kw_month = 50
+
+[domestic_tariff.customer]
+slab_ends_kwh = [50, 100, 200, 300, 400, 800]
+monthly_charge_inr = [40, 70, 90, 100, 120, 140, 160]

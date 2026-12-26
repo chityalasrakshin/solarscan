@@ -35,6 +35,7 @@ Read PROBLEM_STATEMENT.md and PLAN.md before any work. PROGRESS.md holds current
 - When complete, mark the scan CLOSED in PROGRESS.md. Repeat only on user request.
 
 ### Phase execution
+- Keep commit titles to two or three words.
 - Do one phase of PLAN.md at a time. State a short plan, implement, test, run on real data.
 - A phase is done only when its acceptance checks pass. Show the command output.
 - Then update PROGRESS.md, commit, report results and limitations, and STOP.
