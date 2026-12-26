@@ -881,3 +881,102 @@ dialog .close {
     bottom: calc(var(--sheet) + 21px);
   }
 }
+.basemap,
+#blend,
+#imagery-credit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.basemap {
+  margin-bottom: 12px;
+  padding: 3px;
+  background: #0e1219;
+  border-radius: 8px;
+}
+.basemap button {
+  flex: 1;
+  padding: 6px 2px;
+  gap: 5px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.basemap i {
+  font-size: 17px;
+}
+.basemap [aria-pressed='true'] {
+  background: #333d4b;
+  color: white;
+}
+#blend {
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+#opacity {
+  width: 0;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+#blend output {
+  width: 34px;
+  text-align: right;
+}
+#connect {
+  display: grid;
+  width: 100%;
+  height: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 18px;
+  gap: 8px;
+  color: var(--text);
+}
+#connect input {
+  width: 100%;
+  background: #10151c;
+  border: 1px solid #535d6b;
+  border-radius: 8px;
+  padding: 12px;
+}
+#connect input:focus {
+  border-color: var(--orange);
+}
+#imagery-error {
+  color: var(--orange);
+  font-size: 12px;
+}
+#imagery-credit {
+  position: absolute;
+  bottom: 24px;
+  right: 0;
+  background: #10151ceb;
+  padding: 4px 9px;
+  font-size: 10px;
+}
+#imagery-credit img {
+  width: 86px;
+  display: block;
+}
+@media (max-width: 850px) {
+  #imagery-credit {
+    bottom: calc(var(--sheet) + 16px);
+    font-size: 9px;
+  }
+  #imagery-credit img {
+    width: 72px;
+  }
+  #legend:has(#blend:not([hidden])) {
+    bottom: calc(var(--sheet) + 48px);
+  }
+  #blend {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+  .basemap {
+    margin-bottom: 6px;
+  }
+  #imagery-credit {
+    z-index: 2;
+  }
+}

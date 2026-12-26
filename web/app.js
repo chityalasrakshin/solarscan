@@ -157,6 +157,14 @@ function mapStyle(ward) {
         paint: { 'line-color': '#7ddad9', 'line-width': 1.8, 'line-dasharray': [5, 3] },
       },
       {
+        id: 'footprint',
+        type: 'line',
+        source: 'inventory',
+        layout: { visibility: 'none' },
+        filter: ['==', ['get', 'building_id'], ''],
+        paint: { 'line-color': '#55fcff', 'line-width': 3 },
+      },
+      {
         id: 'roofs',
         type: 'fill-extrusion',
         source: 'inventory',
@@ -265,7 +273,8 @@ function renderDetails() {
   const ceiling = p.sizing_basis === 'unobstructed_ceiling';
   el('selection').textContent = selected;
   const status = p.status.replaceAll('_', ' ');
-  el('status').textContent = status[0].toUpperCase() + status.slice(1) + (ceiling ? ' · Calibration pending' : '');
+  el('status').textContent =
+    status[0].toUpperCase() + status.slice(1) + (ceiling ? ' · Calibration pending' : '');
   el('facts').replaceChildren();
   for (const [label, value, unit] of [
     ['Roof area', p.area_m2, ' m²'],
@@ -308,6 +317,7 @@ function panel(expanded) {
 
 function selectBuilding(id) {
   selected = id;
+  map.setFilter('footprint', ['==', ['get', 'building_id'], id || '']);
   el('details').hidden = !id;
   el('overview').hidden = !!id;
   panel(!mobile.matches);
@@ -532,6 +542,90 @@ async function labels() {
   position();
 }
 
+function setupImagery() {
+  const dialog = el('imagery');
+  const submit = el('connect').querySelector('button');
+  const slider = el('opacity');
+  let request;
+
+  function blend() {
+    el('blend').querySelector('output').value = slider.value + '%';
+    map.setPaintProperty('roofs', 'fill-extrusion-opacity', slider.valueAsNumber / 100);
+  }
+
+  function switchBase(satellite) {
+    map.setLayoutProperty('footprint', 'visibility', satellite ? 'visible' : 'none');
+    for (const id of ['surroundings', 'streets', 'area']) {
+      map.setLayoutProperty(id, 'visibility', satellite ? 'none' : 'visible');
+    }
+    if (map.getLayer('imagery')) {
+      map.setLayoutProperty('imagery', 'visibility', satellite ? 'visible' : 'none');
+    }
+    el('imagery-credit').hidden = el('blend').hidden = !satellite;
+    el('satellite').setAttribute('aria-pressed', satellite);
+    el('vector').setAttribute('aria-pressed', !satellite);
+    if (satellite) {
+      el('imagery-credit').querySelector('img').src = 'https://api.maptiler.com/resources/logo.svg';
+      blend();
+    } else {
+      map.setPaintProperty('roofs', 'fill-extrusion-opacity', 1);
+    }
+  }
+
+  slider.oninput = blend;
+  el('vector').onclick = () => switchBase(false);
+  el('satellite').disabled = false;
+  el('satellite').onclick = () => {
+    if (map.getLayer('imagery')) switchBase(true);
+    else dialog.showModal();
+  };
+  dialog.onclose = () => {
+    request?.abort();
+    el('imagery-key').value = '';
+    el('imagery-error').textContent = '';
+  };
+  el('connect').onsubmit = async (event) => {
+    event.preventDefault();
+    const key = el('imagery-key').value.trim();
+    if (!key) return;
+    request = new AbortController();
+    submit.disabled = true;
+    el('imagery-error').textContent = 'Connecting…';
+    try {
+      const url = new URL('https://api.maptiler.com/tiles/satellite-v2/tiles.json');
+      url.searchParams.set('key', key);
+      const response = await fetch(url, { signal: request.signal });
+      if ([401, 403].includes(response.status)) {
+        el('imagery-error').textContent = 'Check your key and its allowed website origins.';
+        return;
+      }
+      if (!response.ok) throw Error();
+      const { tiles, minzoom, maxzoom } = await response.json();
+      if (!tiles?.length) throw Error();
+      map.addSource('imagery', { type: 'raster', tiles, tileSize: 256, minzoom, maxzoom });
+      map.addLayer({ id: 'imagery', type: 'raster', source: 'imagery' }, 'surroundings');
+      switchBase(true);
+      dialog.close();
+    } catch (error) {
+      if (error.name !== 'AbortError')
+        el('imagery-error').textContent = 'Imagery unavailable. Check your connection and retry.';
+    } finally {
+      submit.disabled = false;
+    }
+  };
+  map.on('error', (event) => {
+    if (event.sourceId !== 'imagery') {
+      console.error(event.error);
+      return;
+    }
+    if (!map.getLayer('imagery')) return;
+    switchBase(false);
+    map.removeLayer('imagery');
+    map.removeSource('imagery');
+    notify('Satellite tiles unavailable. Select Satellite to reconnect.');
+  });
+}
+
 function setupMap() {
   el('reset').onclick = () => {
     selectBuilding(null);
@@ -553,7 +647,13 @@ function setupMap() {
     let [roof] = map.queryRenderedFeatures(point, options);
     if (!roof && mobile.matches) {
       const { x, y } = point;
-      [roof] = map.queryRenderedFeatures([[x - 4, y - 4], [x + 4, y + 4]], options);
+      [roof] = map.queryRenderedFeatures(
+        [
+          [x - 4, y - 4],
+          [x + 4, y + 4],
+        ],
+        options,
+      );
     }
     if (roof) selectBuilding(roof.properties.building_id);
   });
@@ -626,6 +726,7 @@ async function start() {
   labels().catch(console.error);
   setupLayers();
   setupMap();
+  setupImagery();
   setupPanel();
   search();
   await loadScenario();

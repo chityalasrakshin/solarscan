@@ -75,3 +75,15 @@ the boundary. Only assessed ward footprints contribute to analytics.
 under the SIL Open Font License. The [Material Symbols Rounded](https://fonts.google.com/icons)
 icon subset served by Google Fonts uses Apache 2.0. Both licence texts are
 in web/vendor/fonts.
+
+## Optional satellite basemap (2026-12-26)
+
+[MapTiler Satellite](https://docs.maptiler.com/schema-raster/satellite/)
+streams satellite-v2 via the [Tiles API](https://docs.maptiler.com/cloud/api/tiles/)
+using a user-supplied browser key. Use is subject to the account's
+[MapTiler terms](https://www.maptiler.com/terms/) and
+[attribution requirements](https://docs.maptiler.com/guides/map-design/attribution/add-attribution/).
+The app requests tiles interactively for visual context. Solar calculations
+use the registered footprint, height and weather inputs. The provider
+describes typical resolution for India. Local resolution, dates and roof
+alignment in Ameerpet are unverified.

@@ -65,10 +65,26 @@
         </div>
       </div>
       <div id="legend" class="float">
+        <div class="basemap" role="group" aria-label="Basemap">
+          <button id="vector" aria-pressed="true"><i>map</i>Map</button>
+          <button id="satellite" aria-pressed="false" disabled><i>landscape</i>Satellite</button>
+        </div>
+        <label id="blend" hidden
+          >Solar overlay
+          <input type="range" id="opacity" min="0" max="100" value="40" />
+          <output for="opacity">40%</output>
+        </label>
         <div class="row"><strong id="metric"></strong><span id="unit"></span></div>
         <div id="ramp"></div>
         <div id="ticks"></div>
         <small id="missing"></small>
+      </div>
+      <div id="imagery-credit" hidden>
+        <a href="https://www.maptiler.com/" target="_blank" rel="noopener"><img alt="MapTiler" /></a>
+        <a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+          >© OpenStreetMap contributors</a
+        >
       </div>
       <button id="credits">© OpenStreetMap · Microsoft · Google</button>
       <div id="hover" class="float" hidden></div>
@@ -132,6 +148,24 @@
         </div>
       </aside>
     </main>
+    <dialog id="imagery">
+      <h2>Satellite imagery</h2>
+      <p>
+        Enter a MapTiler browser key to stream imagery beneath the 3D roofs. SolarScan keeps the key in memory
+        until you reload.
+      </p>
+      <p>
+        <a href="https://cloud.maptiler.com/account/keys/" target="_blank" rel="noopener"
+          >Get a MapTiler key ↗</a
+        >
+      </p>
+      <form id="connect">
+        <label for="imagery-key">MapTiler API key</label>
+        <input type="password" id="imagery-key" autocomplete="off" required />
+        <span id="imagery-error" role="alert"></span>
+        <button class="primary">Show satellite imagery</button>
+      </form>
+    </dialog>
     <dialog id="info">
       <h2>About this map</h2>
       <p id="boundary"></p>

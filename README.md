@@ -158,3 +158,15 @@ Start the static server as described in [Explore the ward](#explore-the-ward).
   control to fit the ward. Export data downloads the selected scenario.
 - The grey surrounding footprints give street context. Analytics use only
   the buildings within the historical ward.
+
+### Satellite view
+
+Choose Satellite in the map legend and enter a browser key from
+[MapTiler Cloud](https://cloud.maptiler.com/account/keys/). If restricting
+web origins, allow the address where you run the explorer, such as
+http://127.0.0.1:8000. The browser requests imagery directly from MapTiler
+under your account. The app keeps the key in memory until reload.
+
+Select a building and lower Solar overlay to inspect the imagery. The cyan
+outline marks the ground footprint. Toggle 3D off for a top-down comparison.
+Timing, viewing angle and georeferencing differences may affect alignment.

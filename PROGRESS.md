@@ -315,3 +315,15 @@ ranking state, CSV and GeoJSON downloads, camera reset and 3D toggle.
 Touch emulation selected ms-123301331-342240. Physical phone performance
 remains untested. The 3D view extrudes footprint outlines using modelled
 heights. Phase 7 still awaits the independent field surveys.
+
+## Optional satellite layer
+
+On 2026-12-26, desktop and phone-width Edge tests with intercepted test
+tiles verified invalid-key recovery, basemap switching, overlay opacity
+and ID selection at zero opacity. Live MapTiler access and local imagery
+alignment await a browser key entered in the Satellite dialog.
+
+~~~text
+> uv run --locked pytest -q
+45 passed in 2.66s
+~~~
