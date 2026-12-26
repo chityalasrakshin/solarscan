@@ -50,3 +50,28 @@ for tile and within-tile indices. The point falls in tile row 22, column 121.
 Only the point value is retained in config. The source terms above apply.
 [Layer description](https://www.arcgis.com/home/item.html?id=058f3cef28664e8c963d4c757f71c36d)
 and [native PVOUT block](https://tiledimageservices.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/GSA_PVOUT/ImageServer/tile/6/22/121?sliceId=0).
+
+## Explorer basemap and typography (2026-12-26)
+
+The two local context layers are derived from © OpenStreetMap contributors
+under the [Open Database License](https://www.openstreetmap.org/copyright).
+The [Overpass API](https://overpass-api.de/api/interpreter) returned vector
+features for the Hyderabad viewport shared by both ward configurations.
+The extract covers 17.405–17.465 N and 78.42–78.485 E. The served
+[streets](../web/streets.geojson) retain highway class and geometry for
+9,140 ways. The [place labels](../web/places.json) retain named nodes,
+preferring English when supplied. Source queries follow.
+
+~~~text
+[out:json][timeout:45];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|living_street|.*_link)$"](17.405,78.42,17.465,78.485);out geom;
+[out:json][timeout:25];node["place"~"^(suburb|neighbourhood|quarter)$"](17.405,78.42,17.465,78.485);out body;
+~~~
+
+Surrounding flat footprints come from the same Microsoft tile as the ward
+inventory, under CDLA Permissive 2.0. They provide visual context outside
+the boundary. Only assessed ward footprints contribute to analytics.
+
+[Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) is bundled
+under the SIL Open Font License. The [Material Symbols Rounded](https://fonts.google.com/icons)
+icon subset served by Google Fonts uses Apache 2.0. Both licence texts are
+in web/vendor/fonts.

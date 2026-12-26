@@ -212,3 +212,17 @@ Its interior representative point rounded to five decimals is 17.42922 N,
 gave 1587 kWh/kWp/year at within-tile column 38, row 76, using the grid
 documented in [SOURCES.md](SOURCES.md). Other inputs use the Hyderabad
 assumptions above.
+
+## Map display (2026-12-26)
+
+The [OpenStreetMap context extract](SOURCES.md#explorer-basemap-and-typography-2026-12-26)
+covers the two configured historical wards. Outside that viewport the
+street and name layers have limited coverage. Surrounding Microsoft
+footprints extend by one ward extent on each side within the source tile.
+Solar shading uses the existing dates, times and heights from the roof
+model. The viewer divides shaded area by inset area, treating empty insets
+as unavailable. The mean layer averages all sampled positions. The
+specific-yield chart shows monthly means from the configured POWER years.
+Capacity, generation and payback colours use the five empirical quartile
+breakpoints including minimum and maximum, merging repeated values. Shade
+uses a fixed percentage scale. Cyan identifies the selected building.

@@ -1,5 +1,6 @@
 """Estimate flat-roof exposure on the Phase 1 ward inventory."""
 import argparse
+import json
 import math
 import tomllib
 from pathlib import Path
@@ -139,9 +140,15 @@ def run(config, labels):
     sun = sun[sun.apparent_elevation > 0]
     convergence = Proj(roofs.crs).get_factors(location.x, location.y).meridian_convergence
     averaged = np.zeros(len(roofs))
+    samples_by_time = {}
     for pos in sun.itertuples():
-        averaged += shadow_areas(roofs.geometry.array, interiors.array, heights,
-                                 pos.azimuth-convergence, pos.apparent_elevation)
+        shaded = shadow_areas(roofs.geometry.array, interiors.array, heights,
+                              pos.azimuth-convergence, pos.apparent_elevation)
+        averaged += shaded
+        samples_by_time[pos.Index.strftime("%Y-%m-%d %H:%M")] = dict(
+            elevation=pos.apparent_elevation, azimuth=pos.azimuth,
+            shaded_m2=dict(zip(roofs.building_id, shaded))
+        )
     roofs["mean_shaded_m2"] = averaged / len(sun)
     roofs["unshaded_inset_m2"] = (roofs.inset_m2 - roofs.mean_shaded_m2).clip(lower=0)
     reach = heights.max() / math.tan(math.radians(sun.apparent_elevation.min()))
@@ -155,6 +162,7 @@ def run(config, labels):
     roofs["usable_status"] = np.where(roofs.usable_m2.isna(), "needs_calibration",
                                       np.where(roofs.usable_m2 == 0, "zero_area", "estimated"))
     roofs.to_crs(4326).to_file(out / "roof_assessment.geojson", driver="GeoJSON", index=False)
+    (out / "shade_samples.json").write_text(json.dumps(samples_by_time, allow_nan=False), encoding="utf-8")
     print(f"Buildings {len(roofs)}, positive heights {valid.sum()}, defaulted {(~valid).sum()}, sun positions {len(sun)}")
     print(roofs.usable_status.value_counts().to_string())
 

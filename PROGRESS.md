@@ -292,3 +292,26 @@ and the separate 24 calibration pairs following [FIELDWORK.md](docs/FIELDWORK.md
 Rebuild with both completed copies using the [documented command](README.md#rebuild-and-validate-a-ward).
 Check calibrated exports and rankings, record MAE, MAPE, signed bias and
 survey substitutions, then reassess acceptance.
+
+## Explorer redesign — 2026-12-26
+
+Rebuilt the Ameerpet explorer with 3D footprints, local street and place
+layers, roof selection, scenario switching and time-specific shade. Selected
+output from the rebuild and checks:
+
+~~~text
+> uv run --locked python -u src/solarscan/rebuild.py
+Buildings 1967, positive heights 1856, defaulted 111, sun positions 12
+Buildings 1967, scenario rows 7868, ranked 0
+Buildings 1967, scenarios 4, exported rows 7868
+> uv run --locked pytest -q
+45 passed in 2.53s
+~~~
+
+Checked all 23,604 shade areas against inset bounds and the 1,967 means
+against generation data. Headless Edge at 1440×900 and 390×844 exercised
+map layers, date and hour, ID search, Telugu advice, scenario switching,
+ranking state, CSV and GeoJSON downloads, camera reset and 3D toggle.
+Touch emulation selected ms-123301331-342240. Physical phone performance
+remains untested. The 3D view extrudes footprint outlines using modelled
+heights. Phase 7 still awaits the independent field surveys.

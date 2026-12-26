@@ -1,6 +1,7 @@
 """Build the standalone ward explorer's data and scenario downloads."""
 import json
 import math
+import shutil
 from pathlib import Path
 
 import pandas as pd
@@ -30,6 +31,12 @@ def build(inputs, output):
     if not roofs.index.is_unique or roofs.index.hasnans:
         raise ValueError("Expected a unique ID for every roof")
     ward_info = ward["features"][0]["properties"]
+    comparison = json.loads((inputs / "yield_comparison.json").read_bytes())
+    if comparison["ward"] != ward["features"][0]["properties"]["name"]:
+        raise ValueError("Rebuild generation for the selected ward")
+    samples = json.loads((inputs / "shade_samples.json").read_bytes())
+    if any(set(sample["shaded_m2"]) != set(roofs.index) for sample in samples.values()):
+        raise ValueError("Rebuild shading for the selected inventory")
     keys = ["scenario", "building_id"]
     payback = pd.read_csv(inputs / "payback.csv")
     advice = pd.read_csv(inputs / "recommendations.csv")
@@ -39,7 +46,10 @@ def build(inputs, output):
         raise ValueError("Inconsistent payback, recommendation or boundary records")
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "ward.geojson", ward)
+    shutil.copyfile(inputs / "context.geojson", output / "context.geojson")
     summary = dict(ward=ward_info, buildings=len(roofs), totals=summarize(roofs), scenarios=[])
+    summary["monthlyYield"] = comparison["monthly_mean_kwh_per_kwp"]
+    write_json(output / "shade.json", samples)
     for number, (name, group) in enumerate(joined.drop(columns="_merge").groupby("scenario", sort=False)):
         rows = group.set_index("building_id")
         if not rows.index.sort_values().equals(roofs.index.sort_values()):

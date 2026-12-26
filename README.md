@@ -142,3 +142,19 @@ uv run --locked python src/solarscan/validation.py path/to/completed_validation.
 The report gives mean absolute error (m²), mean absolute percentage error
 relative to measured area, and signed mean error (model minus measured, m²).
 See the [field instructions](docs/FIELDWORK.md) and [results](docs/RESULTS.md).
+
+## 3D explorer controls
+
+After upgrading from an earlier checkout, run the full rebuild above to
+generate the surrounding footprints, sampled shade and monthly yield files.
+Start the static server as described in [Explore the ward](#explore-the-ward).
+
+- Switch between capacity, generation, shade and payback. In Shade, pick
+  a date and local hour to inspect that sun position, or choose Mean shade.
+- Select a coloured roof or press / to search. Cyan marks your selection.
+  On a phone, tap Details or drag up the bottom panel. Use Ward overview
+  to return to the full map.
+- Toggle 3D for a flat view, use the compass for north and the target
+  control to fit the ward. Export data downloads the selected scenario.
+- The grey surrounding footprints give street context. Analytics use only
+  the buildings within the historical ward.

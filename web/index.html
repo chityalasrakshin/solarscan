@@ -1,23 +1,170 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SolarScan · Ward explorer</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css"><link rel="stylesheet" href="style.css">
-</head><body>
-<header><b>☀ &nbsp;SolarScan</b><span>Rooftop solar explorer</span></header>
-<main>
-<h1 id="ward">Ward explorer</h1><p id="boundary"></p>
-<section aria-label="Full-roof technical potential"><h2>Ward solar potential</h2><p id="basis"></p><div id="totals"></div></section>
-<div class="workspace"><section class="atlas"><div class="toolbar">
-<label>Household scenario<select id="scenario"></select></label>
-<form id="search"><label>Find a building<input type="search" id="query" placeholder="Building ID or ending digits" required></label><button>Find</button></form>
-</div><p id="feedback" role="status">Loading ward data…</p>
-<div id="map" aria-label="Interactive roof map"></div><div class="legend"><strong>Simple payback</strong><span id="scale"></span><span>■ Grey · unavailable</span><button id="reset">Show whole ward</button></div>
-</section>
-<aside><h2>Building details</h2><p id="selection">Tap a roof or search its building ID.</p><dl id="facts"></dl>
-<div id="homeowner" hidden><label>Homeowner explanation<select id="language"><option value="english">English</option><option value="telugu">తెలుగు</option></select></label><p id="advice"></p></div>
-</aside></div>
-<section><h2>Top 50 by payback</h2><p id="rankNote"></p><ol id="ranking"></ol></section>
-<footer><div><strong>Download this scenario</strong> <a id="csv" download>CSV</a> <a id="geojson" download>GeoJSON</a></div>
-<small>Ward boundary adapted from DataMeet and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Clipped Microsoft building footprints · CDLA Permissive 2.0. Heights derived from Google Research Open Buildings Temporal · CC BY 4.0. Weather from NASA POWER. <a href="vendor/maplibre/LICENSE.txt">MapLibre notices</a></small></footer>
-</main><script type="module" src="app.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SolarScan · Solar explorer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="sun"></span>SolarScan</div>
+      <div class="location"><i>location_on</i><span id="ward"></span></div>
+      <form id="search" role="search">
+        <button aria-label="Find building"><i>search</i></button>
+        <input
+          id="query"
+          type="search"
+          disabled
+          aria-label="Building ID or ending digits"
+          placeholder="Search building ID or ending digits"
+          autocomplete="off"
+          required
+        />
+        <kbd>/</kbd>
+        <div id="matches" hidden></div>
+      </form>
+      <button id="about" title="Data and methodology" aria-label="Data and methodology"><i>info</i></button>
+      <button id="export" disabled class="primary" aria-label="Export data">
+        <i>download</i><span>Export data</span>
+      </button>
+    </header>
+    <main>
+      <div id="map" aria-label="Interactive rooftop solar map"></div>
+      <div id="tools">
+        <div id="layers" class="float" role="group" aria-label="Map layers">
+          <button data-layer="capacity" aria-pressed="true"><i>solar_power</i>Capacity</button>
+          <button data-layer="energy"><i>bolt</i>Generation</button>
+          <button data-layer="shade"><i>dark_mode</i>Shade</button>
+          <button data-layer="payback"><i>payments</i>Payback</button>
+        </div>
+        <div class="float" id="time" hidden>
+          <i>wb_twilight</i
+          ><select id="day" aria-label="Sun study date"></select>
+          <select id="hour" aria-label="Sun study time"></select>
+          <span id="angle"></span>
+        </div>
+      </div>
+      <div id="controls">
+        <button id="compass" class="float" title="Reset north" aria-label="Reset north">
+          <span>N</span><b></b>
+        </button>
+        <div class="float stack">
+          <button id="dimension" title="Switch perspective" aria-label="3D perspective" aria-pressed="true">
+            3D
+          </button>
+          <button id="reset" title="Show whole ward" aria-label="Show whole ward">
+            <i>filter_center_focus</i>
+          </button>
+        </div>
+        <div class="float stack">
+          <button id="plus" aria-label="Zoom in"><i>add</i></button>
+          <button id="minus" aria-label="Zoom out"><i>remove</i></button>
+        </div>
+      </div>
+      <div id="legend" class="float">
+        <div class="row"><strong id="metric"></strong><span id="unit"></span></div>
+        <div id="ramp"></div>
+        <div id="ticks"></div>
+        <small id="missing"></small>
+      </div>
+      <button id="credits">© OpenStreetMap · Microsoft · Google</button>
+      <div id="hover" class="float" hidden></div>
+      <div id="feedback" role="status">Loading rooftop data…</div>
+      <button class="float" id="toggle" aria-label="Toggle analysis panel" aria-expanded="true">
+        <i>chevron_left</i>
+      </button>
+      <aside>
+        <button id="handle" aria-label="Expand or collapse details"></button>
+        <div id="panel">
+          <section id="overview">
+            <div class="row">
+              <h1>Ward overview</h1>
+              <button id="collapse" aria-label="Toggle ward overview"><i>keyboard_arrow_down</i></button>
+            </div>
+            <div class="sub"><i>apartment</i><span id="count"></span></div>
+            <div class="potential">
+              <div class="label"><i>solar_power</i><span id="capacityLabel"></span></div>
+              <div id="total"></div>
+              <div id="totals"></div>
+            </div>
+            <button id="basis"><i>info</i><span></span></button>
+            <section class="block">
+              <div class="row">
+                <h2>Monthly solar yield</h2>
+                <small>kWh/kWp</small>
+              </div>
+              <div id="chart"></div>
+              <div class="sub" id="chartNote"></div>
+            </section>
+          </section>
+          <section id="details" hidden>
+            <div class="row">
+              <button class="back"><i>arrow_back</i>Ward overview</button>
+              <button id="inspect">Details <i>keyboard_arrow_up</i></button>
+            </div>
+            <h1 id="selection"></h1>
+            <p class="sub" id="status"></p>
+            <dl id="facts"></dl>
+            <div id="homeowner" class="block">
+              <div class="row">
+                <h2>Homeowner guide</h2>
+                <select id="language" aria-label="Guide language">
+                  <option value="english">English</option>
+                  <option value="telugu">తెలుగు</option>
+                </select>
+              </div>
+              <p id="advice"></p>
+            </div>
+          </section>
+          <section id="household" class="block">
+            <h2>Household scenario</h2>
+            <label class="select"
+              ><i>home</i
+              ><select id="scenario" aria-label="Household scenario"></select
+              ><i>expand_more</i></label
+            >
+            <div id="conditional" class="sub"></div>
+            <button class="link" id="rank"><i>leaderboard</i>Top 50 by payback<i>arrow_forward</i></button>
+          </section>
+        </div>
+      </aside>
+    </main>
+    <dialog id="info">
+      <h2>About this map</h2>
+      <p id="boundary"></p>
+      <p id="explanation"></p>
+      <p>
+        Heights come from Google Research Open Buildings Temporal (CC BY 4.0). Missing values use the ward
+        median. Shade shows the fraction of inset roof area shaded by taller buildings inside the ward at
+        sampled sun positions.
+      </p>
+      <p>
+        Monthly specific yield uses NASA POWER weather and pvlib. Household loads are scenarios. Unknown
+        building use receives no residential subsidy.
+      </p>
+      <p>
+        Boundary adapted from DataMeet (CC BY 4.0). Boundary and
+        <a href="streets.geojson" download>street data</a> ©
+        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Clipped
+        Microsoft Global ML Building Footprints (CDLA Permissive 2.0).
+      </p>
+      <a href="vendor/maplibre/LICENSE.txt">MapLibre</a> · <a href="vendor/fonts/OFL.txt">Manrope</a> ·
+      <a href="vendor/fonts/Apache.txt">Material Symbols</a>
+    </dialog>
+    <dialog id="downloads">
+      <h2>Export ward data</h2>
+      <p id="downloadNote"></p>
+      <a id="csv" download><i>table_chart</i>CSV spreadsheet<i>download</i></a>
+      <a id="geojson" download><i>data_object</i>GeoJSON map data<i>download</i></a>
+    </dialog>
+    <dialog id="ranks">
+      <h2>Top 50 by payback</h2>
+      <p id="rankNote"></p>
+      <ol id="ranking"></ol>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

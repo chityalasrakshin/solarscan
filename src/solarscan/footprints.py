@@ -137,10 +137,18 @@ def build(config):
     if not tile_bounds(ward["quadkey"]).covers(selected.geometry.iloc[0]):
         raise ValueError("Configured tile does not cover the full ward")
     tile = cached(raw / (ward["quadkey"] + ".jsonl.gz"), ward["tile_url"], ward["tile_sha256"])
-    frame = gpd.read_file("/vsigzip/" + tile.as_posix(), bbox=tuple(selected.total_bounds),
-                          engine="pyogrio", fid_as_index=True)
     crs = cfg["geography"]["metric_crs"]
     boundary = selected.to_crs(crs).geometry.iloc[0]
+    # One additional ward span on each side gives context for the tilted map.
+    west, south, east, north = boundary.bounds
+    extent = box(west-(east-west), south-(north-south), east+(east-west), north+(north-south))
+    viewport = gpd.GeoSeries([extent], crs=crs).to_crs(4326).total_bounds
+    nearby = gpd.read_file("/vsigzip/" + tile.as_posix(), bbox=tuple(viewport),
+                          engine="pyogrio", fid_as_index=True)
+    xmin, ymin, xmax, ymax = selected.total_bounds
+    frame = nearby.cx[xmin:xmax, ymin:ymax]
+    context = nearby.loc[~nearby.intersects(selected.geometry.iloc[0]), ["geometry"]]
+    context.to_file(out / "context.geojson", driver="GeoJSON", index=False)
     buildings, counts = clean(frame.to_crs(crs), boundary, ward)
     selected["boundary_label"] = ward["boundary_label"]
     buildings["boundary_label"] = ward["boundary_label"]
