@@ -86,3 +86,26 @@ adjacent roofs. Its completeness has not been measured.
 ```
 
 Stopped after Phase 1 acceptance. Phase 2 covers usable area and shading.
+
+## Phase 2 complete
+
+Real-data acceptance on the historical Ameerpet inventory, 2026-12-26:
+
+~~~text
+> uv run --locked python src/solarscan/roofs.py
+Buildings 1967, positive heights 1856, defaulted 111, sun positions 12
+usable_status
+needs_calibration    1966
+zero_area               1
+
+> uv run --locked pytest -q
+......                                                                   [100%]
+6 passed in 2.25s
+~~~
+
+Verified matching unique inventory IDs, shaded areas within inset areas,
+usable-area flags, and two disjoint, unfilled samples of 24 buildings, six
+per size group. Positive-area estimates await human calibration. Field
+instructions are in docs/FIELDWORK.md. The 111 defaulted heights use the
+positive ward median. Discrete geometric exposure omits external neighbours
+and provides no annual energy estimate. Stopped after Phase 2.

@@ -61,3 +61,13 @@ tile_sha256 = "032682c36a6d0a6b3a5fb141bd128033b62d6f82880315f0959e248f36e5a474"
 quadkey = "123301331"
 minimum_area_m2 = 1.0
 duplicate_iou = 0.9
+
+[roof]
+height_url = "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bcbc_2023_06_30/tile_8qaURWYP6Fk.tif"
+setback_m = 0.75
+dates = ["2023-03-21", "2023-06-21", "2023-09-23", "2023-12-22"]
+hours = [9, 12, 15]
+timezone = "Asia/Kolkata"
+sample_strata = 4
+per_stratum_per_set = 6
+sample_seed = 23

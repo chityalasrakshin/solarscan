@@ -28,3 +28,18 @@ verifies their checksums and reuses the local files on later runs. Open
 The same directory holds ward.geojson, footprints.geojson and cleaning.json.
 Use --config PATH to select a different ward configuration. This reader supports
 wards contained in a single Microsoft quadkey.
+
+## Rebuild roof exposure and field sheets
+
+After the ward preview, run:
+
+~~~powershell
+uv run --locked python src/solarscan/roofs.py
+~~~
+
+This reads the Google height tile online and writes
+`data/processed/roof_assessment.geojson`. Each footprint carries its height
+source flag, inset area, mean shaded area and usable-area status. The field
+sheets and measurement definitions are in [the field guide](docs/FIELDWORK.md).
+After fieldwork, pass the completed calibration copy with
+`--calibration PATH` to calculate obstruction-adjusted usable area.

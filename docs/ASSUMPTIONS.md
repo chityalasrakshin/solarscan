@@ -34,3 +34,32 @@ polygon, breaking area ties by source ID. Smaller overlaps survive. The
 cutoff can remove genuine narrow ward-edge pieces. Neither threshold was
 fitted to field data. Both apply after geometry repair in EPSG:32644.
 The operation definitions follow the [Shapely set operations](https://shapely.readthedocs.io/en/stable/set_operations.html).
+
+## Roof exposure and field sample
+
+Accessed 2026-12-26. The 0.75 m inward strip is a modelling choice using
+the published access-path width as a proxy around every edge and courtyard.
+Actual access layouts vary. [Grid-connected rooftop technical requirements](https://www.bsesdelhi.com/documents/55701/92597/Technical_Requirements_for_Grid_Connected_RTSPV_Systems_R0.pdf/beebf798-ca5f-3952-5812-313556eb65e6?t=1510321384917#page=19)
+
+Sample Google building_height at one interior point per footprint. Replace
+missing or nonpositive pixels with the median of positive ward samples and
+flag them. Roofs are horizontal prisms on level ground. Model only the
+Phase 1 footprint inventory. The edge flag covers receivers within the
+longest modelled shadow distance of the ward boundary. Taller external
+buildings, trees, roof equipment and sloping terrain can alter exposure.
+[Google Research height product](https://sites.research.google/gr/open-buildings/temporal/)
+
+The configured 2023 March, June, September and December dates and 09:00,
+12:00 and 15:00 local times sample seasonal and daily geometry. Use pvlib
+at a ward interior point and correct azimuth for grid convergence. Take the
+equal-weight mean of the unioned shadow area on each inset. This geometric
+exposure proxy has no cloud or irradiance weighting. [pvlib solar position](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.solarposition.get_solarposition.html)
+
+Project sampling choices are four equal-count footprint-size groups, six
+buildings per group per set, and seed 23. Exclude collapsed insets and
+buildings within one setback of the boundary from field selection. Estimate
+the obstruction fraction from the mean of the calibration roofs' blocked
+shares. Apply it to the mean unshaded inset, assuming obstructions occupy
+the same share of sunlit and shaded areas. Until labels arrive, report the
+unshaded inset and flag positive areas pending calibration.
+[Stratified group sampling](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.sample.html)

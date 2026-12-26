@@ -2,7 +2,14 @@
 name = "solarscan"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["geopandas", "shapely", "pyproj", "pvlib==0.16.2", "pandas"]
+dependencies = [
+    "geopandas",
+    "shapely",
+    "pyproj",
+    "pvlib==0.16.2",
+    "pandas",
+    "rasterio>=1.4.4",
+]
 
 [dependency-groups]
 dev = ["pytest"]
