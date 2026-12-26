@@ -109,3 +109,24 @@ per size group. Positive-area estimates await human calibration. Field
 instructions are in docs/FIELDWORK.md. The 111 defaulted heights use the
 positive ward median. Discrete geometric exposure omits external neighbours
 and provides no annual energy estimate. Stopped after Phase 2.
+
+## Phase 3 complete
+
+Real-data acceptance for Ameerpet on 2026-12-26 used 26,304 NASA POWER hours
+and the Global Solar Atlas annual PVOUT pixel at the same ward interior point.
+
+~~~text
+> uv run --locked python src/solarscan/generation.py
+Specific yield 1334.57, Atlas 1588, difference -253.43 kWh/kWp/year (-15.96%)
+Buildings 1967, awaiting calibration 1966
+
+> uv run --locked pytest -q
+7 passed in 2.10s
+~~~
+
+Yearly specific yields were 1340.74 (2022), 1368.59 (2023) and 1294.38
+(2024) kWh/kWp. The comparison is against a modelled long-term reference.
+The inventory retains all 1,967 IDs. One roof has zero usable area. On the
+remaining roofs expected kWp, annual kWh and avoided kg CO2 await the 24
+assigned obstruction-calibration measurements. Scenario bounds are available.
+Rebuild instructions are in README.md. Stopped after Phase 3.

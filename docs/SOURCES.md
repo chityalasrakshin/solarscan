@@ -33,3 +33,20 @@ The selected polygon is DataMeet's Ward 98 Ameerpet, OSM relation 7857794.
 GHMC lists 98 as Ameerpet in the 150-ward scheme. The directory verifies the
 ward identity. The mapped extent comes from the 2018 snapshot and carries its
 positional uncertainty. Checked 2026-12-26. [GHMC corporation wards, p. 4](https://www.ghmc.gov.in/documents/wards.pdf#page=4)
+
+## Phase 3 yield inputs
+
+On 2026-12-26 the project retrieved 26,304 hourly records from NASA LaRC
+POWER across 2022, 2023 and leap year 2024 at the Ameerpet reference point.
+The responses identify MERRA2, SYN1DEG and POWER. The NASA terms and credit
+above apply. [Example annual query](https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_SW_DIFF,T2M,WS10M&community=RE&longitude=78.44851&latitude=17.44061&start=20240101&end=20241231&time-standard=UTC&format=JSON)
+
+The Global Solar Atlas annual PVOUT layer (Solargis, World Bank Group and
+ESMAP, hosted by Esri) lists a May 2025 vintage through 2024. On 2026-12-26
+the native numerical lookup at the same point gave 1588 kWh/kWp/year.
+At level 6 the grid origin is (-180, 65) and resolution is 1/120 degree.
+Floor the eastward and southward offsets in pixels, then divide each by 256
+for tile and within-tile indices. The point falls in tile row 22, column 121.
+Only the point value is retained in config. The source terms above apply.
+[Layer description](https://www.arcgis.com/home/item.html?id=058f3cef28664e8c963d4c757f71c36d)
+and [native PVOUT block](https://tiledimageservices.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/GSA_PVOUT/ImageServer/tile/6/22/121?sliceId=0).

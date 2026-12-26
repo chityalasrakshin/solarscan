@@ -71,3 +71,17 @@ timezone = "Asia/Kolkata"
 sample_strata = 4
 per_stratum_per_set = 6
 sample_seed = 23
+
+[generation]
+weather_url = "https://power.larc.nasa.gov/api/temporal/hourly/point"
+years = [2022, 2023, 2024]
+latitude = 17.44061
+longitude = 78.44851
+atlas_kwh_per_kwp = 1588
+area_m2_per_kwp = 10
+azimuth_deg = 180
+gamma_per_c = -0.0047
+dc_ac_ratio = 1.2
+inverter_efficiency = 0.96
+additional_shading_percent = 0
+

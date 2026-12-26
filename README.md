@@ -43,3 +43,17 @@ source flag, inset area, mean shaded area and usable-area status. The field
 sheets and measurement definitions are in [the field guide](docs/FIELDWORK.md).
 After fieldwork, pass the completed calibration copy with
 `--calibration PATH` to calculate obstruction-adjusted usable area.
+
+## Rebuild generation
+
+After rebuilding roof exposure, run the following from the repository root.
+
+~~~powershell
+uv run --locked python src/solarscan/generation.py
+~~~
+
+The first run downloads hourly NASA POWER data. Later runs reuse the raw JSON.
+The command writes per-building technical roof potential in `data/processed/generation.geojson`
+and the annual specific yields and Atlas comparison in `data/processed/yield_comparison.json`.
+For another ward, supply `--config PATH` with a reference pixel value and coordinates
+inside that ward. After field calibration, rerun roof exposure and then generation.

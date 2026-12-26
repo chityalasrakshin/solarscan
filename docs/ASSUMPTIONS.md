@@ -63,3 +63,44 @@ shares. Apply it to the mean unshaded inset, assuming obstructions occupy
 the same share of sunlit and shaded areas. Until labels arrive, report the
 unshaded inset and flag positive areas pending calibration.
 [Stratified group sampling](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.sample.html)
+
+## Phase 3 generation assumptions
+
+Accessed 2026-12-26. The generation point (17.44061 N, 78.44851 E) is the
+rounded representative point of the Phase 1 ward. The project selected the
+three complete calendar years 2022 through 2024 for weather variation. Use
+hourly UTC GHI, DNI and DHI in Wh/m2 as interval-mean W/m2 over each hour,
+air temperature in Celsius and 10 m wind in m/s. Evaluate solar position at
+the midpoint. All buildings share this regional weather series.
+[NASA POWER hourly API](https://power.larc.nasa.gov/docs/services/api/temporal/hourly/)
+
+Assume fixed south-facing panels (180 degrees) at latitude tilt and isotropic
+sky diffuse irradiance. Use the pvlib Faiman defaults for module temperature
+as a cell-temperature proxy, using the available wind speed without a mounting
+height correction. Actual tilt, ventilation and module characteristics are unknown.
+[pvlib transposition](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.irradiance.get_total_irradiance.html)
+and [Faiman model](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.temperature.faiman.html)
+
+Model a 1 kWp DC array with a standard-module temperature coefficient of
+-0.0047 per degree C, DC/AC ratio 1.2 and nominal inverter efficiency 0.96.
+The model applies the pvlib PVWatts default component losses with additional
+shading loss configured at zero because the roof area already includes shading.
+Roof shading enters
+capacity through the Phase 2 usable area. Divide by 10 square metres per kWp.
+[NREL PVWatts technical reference](https://docs.nrel.gov/docs/fy14osti/62641.pdf),
+[PVWatts parameters](https://developer.nrel.gov/docs/solar/pvwatts/v6/),
+[MNRE rooftop FAQ, section 1.3](https://api.solarrooftop.gov.in/pdf/faq_new.pdf#page=3)
+
+Low, expected and high use the minimum, arithmetic mean and maximum annual
+specific yields in the configured years. These scenarios capture sampled
+weather variation. Until obstruction labels arrive, the low bound assumes
+all remaining area is blocked, the high bound assumes none is blocked, and
+the expected value is missing. After calibration all three use the estimated
+usable area. These bounds omit model and footprint error. Multiply each
+annual AC estimate by the configured CEA grid factor for avoided operational CO2.
+
+The independent reference is 1588 kWh/kWp/year at the configured point.
+The source register gives the pixel lookup. The Atlas uses its own multi-year
+resource data and system model. Its hosted layer covers years through 2024.
+The comparison measures model disagreement under different weather periods
+and system assumptions. [Atlas methodology](https://globalsolaratlas.info/support/methodology)
