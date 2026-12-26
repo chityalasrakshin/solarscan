@@ -214,3 +214,24 @@ installation costs, metered yield and roof accuracy remain unverified.
 The [yield investigation](docs/ASSUMPTIONS.md#investigating-the-atlas-yield-gap)
 quantifies conversion losses and sensitivity to the weather inputs. The full
 Atlas difference remains unattributed. Stopped before Phase 5.
+
+## Phase 5 complete
+
+Real-data acceptance for Ameerpet on 2026-12-26:
+
+~~~text
+> uv run --locked python src/solarscan/recommender.py
+Buildings 1967, bilingual recommendations 7868
+> uv run --locked pytest -q
+43 passed in 2.82s
+~~~
+
+The written recommendations matched every building and scenario key in the
+payback CSV. Every row contained English and Telugu. Tests extract every
+displayed number in each language and compare it with the corresponding
+payback input at display precision across all five statuses.
+
+In each scenario 1,913 roofs have conditional estimates pending obstruction
+calibration and 54 fall below the minimum system size. Household consumption
+is scenario-based. Homeowner comprehension has yet to be field-tested.
+Stopped after Phase 5.

@@ -79,3 +79,16 @@ load. `low_zero_bill` assumes the same low load with an eligible Gruha Jyothi
 account. For unknown-use buildings each is a hypothetical domestic account.
 Rows marked `ceiling_only` use a modelled upper limit on capacity while
 obstruction calibration is pending. The payback itself can move either way.
+
+## Homeowner recommendations
+
+After each payback rebuild, generate the English and Telugu explanations locally.
+
+```powershell
+uv run --locked python src/solarscan/recommender.py
+```
+
+Join `data/processed/recommendations.csv` to `payback.csv` on both `building_id`
+and `scenario`. The `english` and `telugu` columns are UTF-8 text. Each uses
+the corresponding payback row, rounding annual units and rupees to whole
+numbers for display. Generation requires no network access or API key.
