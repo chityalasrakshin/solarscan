@@ -262,3 +262,33 @@ Headless Edge verified the 390 px layout without horizontal overflow, a
 touch selection of ms-123301331-17243, ID search, Telugu text, scenario
 switching and both downloads. Physical-device usability and household
 comprehension remain unmeasured. Stopped after Phase 6.
+
+## Phase 7 in progress — field measurements pending
+
+On 2026-12-26 both clean checkouts rebuilt successfully with the same
+scripts and different ward configurations. Verified CSV and GeoJSON
+exports, billing scenario coverage and sums. See [results](docs/RESULTS.md)
+for timing, memory, yield comparisons and the scope review.
+
+Selected output from the locked environments:
+
+~~~text
+> uv run --locked pytest -q
+45 passed in 3.09s
+> .venv/Scripts/python.exe -u src/solarscan/rebuild.py --config config/hyderabad.toml
+Buildings 1967, positive heights 1856, defaulted 111, sun positions 12
+Specific yield 1334.57, Atlas 1588, difference -253.43 kWh/kWp/year (-15.96%)
+Buildings 1967, scenarios 4, exported rows 7868
+> .venv/Scripts/python.exe -u src/solarscan/rebuild.py --config config/somajiguda.toml
+Buildings 1651, positive heights 1528, defaulted 123, sun positions 12
+Specific yield 1334.58, Atlas 1587, difference -252.42 kWh/kWp/year (-15.91%)
+Buildings 1651, scenarios 4, exported rows 6604
+> uv run --locked python src/solarscan/validation.py data/validation/hand_measurements_template.csv
+ValueError: 0 measured roofs available, 20 required
+~~~
+
+To finish, collect at least 20 independent Ameerpet gross roof areas
+and the separate 24 calibration pairs following [FIELDWORK.md](docs/FIELDWORK.md).
+Rebuild with both completed copies using the [documented command](README.md#rebuild-and-validate-a-ward).
+Check calibrated exports and rankings, record MAE, MAPE, signed bias and
+survey substitutions, then reassess acceptance.

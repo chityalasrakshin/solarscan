@@ -197,3 +197,18 @@ the full discrepancy would require comparable weather and system assumptions
 or metered generation. No Atlas-based correction was fitted.
 [Atlas technical report, Tables 3.4–3.5](https://documents1.worldbank.org/curated/en/529431592893043403/pdf/Global-Solar-Atlas-2-0-Technical-Report.pdf#page=30)
 and [weather and pixel provenance](SOURCES.md#phase-3-yield-inputs).
+
+## Phase 7 validation and Somajiguda configuration (2026-12-26)
+
+The minimum of 20 independent hand-measured roofs follows the
+[original project brief](original_problem_statement.pdf). Score gross
+horizontal roof area against the cleaned footprint area in EPSG:32644.
+See the [field protocol](FIELDWORK.md) for exclusions and reserve assignments.
+
+The second configuration selects Ward 97 Somajiguda from the same
+[DataMeet boundary snapshot](https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/361039ef71dfab9b99f052eaee7f69ffaf58fb00/Hyderabad/ghmc-wards.geojson).
+Its interior representative point rounded to five decimals is 17.42922 N,
+78.45650 E. The [Global Solar Atlas PVOUT block hosted by Esri](https://tiledimageservices.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/GSA_PVOUT/ImageServer/tile/6/22/121?sliceId=0)
+gave 1587 kWh/kWp/year at within-tile column 38, row 76, using the grid
+documented in [SOURCES.md](SOURCES.md). Other inputs use the Hyderabad
+assumptions above.

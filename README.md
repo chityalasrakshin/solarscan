@@ -115,3 +115,30 @@ cards show capacity ceilings and high annual generation and emissions
 estimates. Payback colours include conditional values, with the scale
 recomputed for each scenario. Only assessed roofs enter the top 50.
 Ties retain the pipeline rank and use building ID to order tied rows.
+
+## Rebuild and validate a ward
+
+From a fresh checkout run the whole pipeline with one command.
+
+```powershell
+uv run --locked python src/solarscan/rebuild.py
+```
+
+Use `--config config/somajiguda.toml` for historical Ward 97. Run each ward
+in its own checkout to retain both sets of exports and survey assignments.
+The pipeline uses the same output paths in each checkout. The initial run
+needs network access to the [registered sources](docs/SOURCES.md). The two
+digest-verified boundary and footprint files and the location-specific POWER
+responses can also be supplied in `data/raw/`. Height sampling requires
+access to the configured raster.
+
+Pass `--calibration PATH` and `--validation PATH` for completed survey copies.
+To score just the independent gross-area survey against the current ward:
+
+```powershell
+uv run --locked python src/solarscan/validation.py path/to/completed_validation.csv
+```
+
+The report gives mean absolute error (m²), mean absolute percentage error
+relative to measured area, and signed mean error (model minus measured, m²).
+See the [field instructions](docs/FIELDWORK.md) and [results](docs/RESULTS.md).

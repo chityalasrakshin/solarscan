@@ -111,3 +111,6 @@ target_kwp = 2
 name = "high"
 monthly_kwh = 400
 target_kwp = 3
+
+[validation]
+minimum_measured_roofs = 20
