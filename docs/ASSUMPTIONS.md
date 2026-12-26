@@ -21,3 +21,16 @@ when building the payback engine. [TGERC orders](https://tgerc.telangana.gov.in/
 
 The access checks used one Hyderabad point and one day of weather. They supply
 no annual yield, roof obstruction factor, household load or validation result.
+
+## Footprint cleaning choices
+
+The ward configuration pins the two source files by SHA-256 and identifies
+Microsoft quadkey 123301331. Source links, dates and boundary provenance
+are in the [source register](SOURCES.md). Accessed 2026-12-26.
+
+The 1 m² minimum clipped area and 0.90 intersection-over-union duplicate
+threshold are project cleaning choices. The latter keeps the larger clipped
+polygon, breaking area ties by source ID. Smaller overlaps survive. The
+cutoff can remove genuine narrow ward-edge pieces. Neither threshold was
+fitted to field data. Both apply after geometry repair in EPSG:32644.
+The operation definitions follow the [Shapely set operations](https://shapely.readthedocs.io/en/stable/set_operations.html).

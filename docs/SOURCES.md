@@ -16,3 +16,20 @@ Ward selection and coverage checks belong to Phase 1.
 Hand measurements and separate obstruction-calibration labels will come from
 fieldwork. Their collection has not started. No high-resolution imagery is
 assumed available for reuse.
+
+## Phase 1 candidate comparison inputs
+
+The three candidate boundaries come from the pinned 2018 DataMeet snapshot above.
+On 2026-12-26 the Microsoft India manifest placed all three in quadkey 123301331.
+The [Microsoft footprint tile](https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=India/quadkey=123301331/part-00073-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz)
+is dated 2026-02-23 in the manifest and uses CDLA-Permissive-2.0.
+The [Google Research height tile](https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bcbc_2023_06_30/tile_8qaURWYP6Fk.tif)
+covers all three polygons in EPSG:32644. The height comparison uses its
+building_height band from the 2023 temporal product under CC BY 4.0.
+
+## Historical ward identity
+
+The selected polygon is DataMeet's Ward 98 Ameerpet, OSM relation 7857794.
+GHMC lists 98 as Ameerpet in the 150-ward scheme. The directory verifies the
+ward identity. The mapped extent comes from the 2018 snapshot and carries its
+positional uncertainty. Checked 2026-12-26. [GHMC corporation wards, p. 4](https://www.ghmc.gov.in/documents/wards.pdf#page=4)

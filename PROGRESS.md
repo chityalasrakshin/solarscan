@@ -29,3 +29,60 @@ download failed locally. Ward-level coverage and accuracy remain unmeasured.
 
 Stopped before Phase 1. The next human decision is the ward choice after
 candidate comparison. No account, measurement or download is required now.
+
+## Phase 1 complete
+
+On 2026-12-26 all three candidate polygons in the
+historical snapshot passed geometry validity checks. Areas use EPSG:32644.
+Counts include every raw Microsoft feature intersecting each ward before
+clipping or deduplication. Footprint completeness and height accuracy remain
+unmeasured. [Source tiles and licences](docs/SOURCES.md)
+
+| Historical ward | Area (km²) | Intersecting footprints | Positive Google height at sampled roofs |
+| --- | ---: | ---: | ---: |
+| 98 Ameerpet | 2.47 | 1,972 | 19/20 |
+| 97 Somajiguda | 2.22 | 1,657 | 18/20 |
+| 91 Khairatabad | 8.61 | 2,419 | 16/20 |
+
+Within each ward, 20 fully contained footprints were sampled in source order
+with pandas sample(random_state=0). Each query read the Google 2023 height
+band at the projected footprint's representative point. This sample checks
+data availability only. All intersecting Microsoft features lacked positive
+heights in the footprint file itself.
+
+Ameerpet offers a compact field area and access by two metro corridors.
+Somajiguda has the smallest area to cover. Khairatabad has a local metro
+station and the largest area of the three. Roof access depends on local contacts.
+[Metro interchange](https://www.ltmetro.com/wp-content/uploads/2018/06/HyderabadMetroRail-MetroStations.pdf)
+and [Khairtabad station](https://ltmetro.com/stations/khairtabad/).
+
+Setup regression check ran with uv run --locked pytest -q (2 passed in 2.70s).
+The user delegated ward selection. Ameerpet was selected for field access
+and sampled height availability. GHMC confirms its historical ward number.
+The rebuild command and offline preview are documented in README.md.
+
+Real-data cleaning output on 2026-12-26:
+
+```text
+bbox_candidates       4393
+invalid_repaired         0
+empty_after_repair       0
+outside_or_touching   2421
+clipped                 54
+slivers_removed          5
+duplicates_removed       0
+retained              1967
+```
+
+Clipped counts features modified at the boundary and is not a removal count.
+The headless Edge check rendered one ward and 1,967 footprints as 1,971
+polygon paths, including multipart footprints. Exported geometries were valid
+and building IDs unique. The source inventory can omit buildings or merge
+adjacent roofs. Its completeness has not been measured.
+
+```text
+> uv run --locked pytest -q
+3 passed in 2.03s
+```
+
+Stopped after Phase 1 acceptance. Phase 2 covers usable area and shading.

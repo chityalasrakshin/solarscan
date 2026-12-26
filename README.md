@@ -13,3 +13,18 @@ The test suite runs offline after setup. Store downloads in `data/raw/`.
 Keep derived intermediate files in `data/interim/` and outputs in
 `data/processed/`. See the [source register](docs/SOURCES.md),
 [configuration evidence](docs/ASSUMPTIONS.md) and [phase status](PROGRESS.md).
+
+## Rebuild the ward preview
+
+From the repository root, run:
+
+```powershell
+uv run --locked python src/solarscan/footprints.py
+```
+
+The command downloads the pinned boundary and footprint tile on first use,
+verifies their checksums and reuses the local files on later runs. Open
+[data/processed/preview.html](data/processed/preview.html) directly in a browser.
+The same directory holds ward.geojson, footprints.geojson and cleaning.json.
+Use --config PATH to select a different ward configuration. This reader supports
+wards contained in a single Microsoft quadkey.
