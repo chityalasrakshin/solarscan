@@ -1,5 +1,12 @@
 # Phases
 
+**Phase 0A: reuse scan (project start only).** Search GitHub for rooftop solar potential,
+building footprints, shading, pvlib modelling, payback and solar web maps. Assess the
+shortlist using the reuse rules in AGENTS.md. Present adopt/reject decisions for approval
+before adding code. Record the review and approved disposition in docs/REUSE.md.
+Accept: decisions approved, reuse and notice records complete for anything taken, and
+scan marked CLOSED in PROGRESS.md. Continue to Phase 0 after approval and closure.
+
 0. Setup and sources: git, venv, pinned dependencies, layout, .gitignore, config, PROGRESS.md.
    Check access to each dataset; verify tariffs, subsidy, export rate, cost, emission factor.
    Accept: tests run; docs/SOURCES.md and docs/ASSUMPTIONS.md filled with citations.
