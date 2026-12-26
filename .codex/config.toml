@@ -1,0 +1,8 @@
+model = "gpt-6.3-astra"          # change if /model shows a different name
+model_reasoning_effort = "ultra"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "live"
+
+[sandbox_workspace_write]
+network_access = true
