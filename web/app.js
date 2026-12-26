@@ -326,7 +326,7 @@ function selectBuilding(id) {
     const box = bounds(buildings.get(id).geometry);
     map.easeTo({
       center: box.getCenter(),
-      zoom: Math.min(19, map.cameraForBounds(box, { padding: padding() }).zoom),
+      zoom: Math.min(el('blend').hidden ? 19 : 17.6, map.cameraForBounds(box, { padding: padding() }).zoom),
       duration: 750,
     });
   }
@@ -547,6 +547,7 @@ function setupImagery() {
   const submit = el('connect').querySelector('button');
   const slider = el('opacity');
   let request;
+  let tryLocalKey = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
 
   function blend() {
     el('blend').querySelector('output').value = slider.value + '%';
@@ -567,6 +568,7 @@ function setupImagery() {
     if (satellite) {
       el('imagery-credit').querySelector('img').src = 'https://api.maptiler.com/resources/logo.svg';
       blend();
+      if (selected && map.getZoom() > 17.6) map.easeTo({ zoom: 17.6 });
     } else {
       map.setPaintProperty('roofs', 'fill-extrusion-opacity', 1);
     }
@@ -575,19 +577,41 @@ function setupImagery() {
   slider.oninput = blend;
   el('vector').onclick = () => switchBase(false);
   el('satellite').disabled = false;
-  el('satellite').onclick = () => {
-    if (map.getLayer('imagery')) switchBase(true);
-    else dialog.showModal();
+  el('satellite').onclick = async () => {
+    if (map.getLayer('imagery')) return switchBase(true);
+    if (tryLocalKey) {
+      tryLocalKey = false;
+      el('satellite').disabled = true;
+      try {
+        const response = await fetch('data/maptiler.local.json', { cache: 'no-store' });
+        if (response.ok) {
+          const { key } = await response.json();
+          if (typeof key === 'string' && key.trim()) {
+            notify('Connecting to satellite imagery…', false);
+            await connect(key.trim());
+            notify('');
+            if (map.getLayer('imagery')) return;
+          }
+        }
+      } catch {
+        // The local configuration is optional. Offer manual connection below.
+      } finally {
+        el('satellite').disabled = false;
+      }
+    }
+    dialog.showModal();
   };
   dialog.onclose = () => {
     request?.abort();
     el('imagery-key').value = '';
     el('imagery-error').textContent = '';
   };
-  el('connect').onsubmit = async (event) => {
+  el('connect').onsubmit = (event) => {
     event.preventDefault();
     const key = el('imagery-key').value.trim();
-    if (!key) return;
+    if (key) connect(key);
+  };
+  async function connect(key) {
     request = new AbortController();
     submit.disabled = true;
     el('imagery-error').textContent = 'Connecting…';
@@ -605,14 +629,15 @@ function setupImagery() {
       map.addSource('imagery', { type: 'raster', tiles, tileSize: 256, minzoom, maxzoom });
       map.addLayer({ id: 'imagery', type: 'raster', source: 'imagery' }, 'surroundings');
       switchBase(true);
-      dialog.close();
+      el('imagery-error').textContent = '';
+      if (dialog.open) dialog.close();
     } catch (error) {
       if (error.name !== 'AbortError')
         el('imagery-error').textContent = 'Imagery unavailable. Check your connection and retry.';
     } finally {
       submit.disabled = false;
     }
-  };
+  }
   map.on('error', (event) => {
     if (event.sourceId !== 'imagery') {
       console.error(event.error);
@@ -730,6 +755,7 @@ async function start() {
   setupPanel();
   search();
   await loadScenario();
+  if (new URLSearchParams(location.search).get('view') === 'satellite') el('satellite').click();
 }
 start().catch((error) => {
   notify(error.message, false);

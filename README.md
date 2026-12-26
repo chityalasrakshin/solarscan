@@ -165,7 +165,13 @@ Choose Satellite in the map legend and enter a browser key from
 [MapTiler Cloud](https://cloud.maptiler.com/account/keys/). If restricting
 web origins, allow the address where you run the explorer, such as
 http://127.0.0.1:8000. The browser requests imagery directly from MapTiler
-under your account. The app keeps the key in memory until reload.
+under your account. Manually entered keys stay in memory until reload.
+
+The [local satellite link](http://127.0.0.1:8000/?view=satellite) opens
+imagery directly. On loopback hosts, SolarScan first checks the optional
+Git-ignored `web/data/maptiler.local.json` for a browser key in the `key`
+field. Anyone who can access this server can read that file. Keep it out
+of deployments and shared exports.
 
 Select a building and lower Solar overlay to inspect the imagery. The cyan
 outline marks the ground footprint. Toggle 3D off for a top-down comparison.

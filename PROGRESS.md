@@ -321,7 +321,11 @@ heights. Phase 7 still awaits the independent field surveys.
 On 2026-12-26, desktop and phone-width Edge tests with intercepted test
 tiles verified invalid-key recovery, basemap switching, overlay opacity
 and ID selection at zero opacity. Live MapTiler access and local imagery
-alignment await a browser key entered in the Satellite dialog.
+alignment were subsequently checked with the supplied browser key.
+The local satellite link loaded 119 JPEG responses with HTTP 200 during
+the ward and roof inspection run. Checked 3D and overhead views for
+ms-123301331-17243. Fine roof details blur at close zoom. Alignment
+has only been inspected visually.
 
 ~~~text
 > uv run --locked pytest -q
