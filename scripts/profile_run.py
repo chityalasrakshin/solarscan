@@ -12,8 +12,10 @@ process = psutil.Process(worker.pid)
 peak = 0
 while worker.poll() is None:
     try:
-        memory = process.memory_info()
-        peak = max(peak, getattr(memory, "peak_wset", memory.rss))
+        # On Windows the virtualenv launcher runs Python in a child process.
+        for active in [process, *process.children(recursive=True)]:
+            memory = active.memory_info()
+            peak = max(peak, getattr(memory, "peak_wset", memory.rss))
     except psutil.NoSuchProcess:
         break
     time.sleep(0.05)

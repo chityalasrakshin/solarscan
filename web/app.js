@@ -62,7 +62,7 @@ function overview() {
   pending = totals.capacity_kwp == null;
   el('ward').textContent = summary.ward.name.replace(/^Ward (\d+) (.+)$/, '$2 · Ward $1');
   el('boundary').textContent = summary.ward.name + ' · ' + summary.ward.boundary_label;
-  el('count').textContent = display(summary.buildings) + ' buildings mapped';
+  el('count').textContent = display(summary.buildings) + ' buildings · Historical limits (2018)';
   el('capacityLabel').textContent = pending ? 'Capacity ceiling' : basis() + ' capacity';
   const capacity = pending ? totals.capacity_ceiling_kwp : totals.capacity_kwp;
   el('total').innerHTML = display(capacity / 1000) + '<span>MWp</span>';
@@ -795,6 +795,11 @@ async function start() {
   if (new URLSearchParams(location.search).get('view') === 'satellite') el('satellite').click();
 }
 start().catch((error) => {
-  notify(error.message, false);
+  notify('Map unavailable. Use the lightweight list or refresh.', false);
+  const link = document.createElement('a');
+  link.href = 'lite.html';
+  link.textContent = ' Open list / తెలుగు';
+  el('feedback').append(link);
+  el('feedback').style.pointerEvents = 'auto';
   console.error(error);
 });

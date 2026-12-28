@@ -62,6 +62,15 @@ def check(browser, url, width):
     page.press("#query", "Enter")
     expect(page.locator("#feedback")).to_contain_text("No matching")
     assert not errors, errors
+    page.goto(url + "lite.html?te")
+    expect(page.locator("#results button")).to_have_count(50, timeout=30000)
+    page.fill("#query", "551904")
+    page.locator("#results button").first.click()
+    expect(page.locator("#guide")).to_contain_text("ప్రాథమిక", timeout=30000)
+    page.click("#lang")
+    expect(page.locator("#guide")).to_contain_text("Provisional", timeout=30000)
+    assert page.evaluate("document.body.scrollWidth<=innerWidth")
+    assert not errors, errors
     page.close()
 
 

@@ -109,6 +109,8 @@ def build(inputs: Path, output: Path) -> None:
             )
         fields = [
             "building_id",
+            "capacity_kwp",
+            "annual_kwh_expected",
             "status",
             "scenario_system_kwp",
             "scenario_annual_kwh",
