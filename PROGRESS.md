@@ -358,3 +358,11 @@ Final release checks, 2026-12-28. Added financial guardrails and an audit CSV of
 Required test coverage of 80% reached. Total coverage: 83.20%
 57 passed in 29.86s
 ~~~
+
+Presentation revision, 2026-12-28. The [two-page note](docs/deliverables/F-Method.pdf) and [editable Word copy](docs/deliverables/F-Method.docx) trace roof 551904 from footprint to household payback. The [five-slide PowerPoint](docs/deliverables/G-Pitch.pptx) and [slide PDF](docs/deliverables/G-Pitch.pdf) use 3D renders from the projected study footprints and estimated heights. The rack is illustrative. The ward view exaggerates vertical scale by 3.2×. The estimates and pending field checks are unchanged.
+
+~~~text
+Word pages 2
+5 slides exported from PowerPoint
+Decoded QR https://chityalasrakshin.github.io/solarscan/
+~~~
