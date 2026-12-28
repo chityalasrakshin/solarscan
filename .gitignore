@@ -12,3 +12,11 @@ data/raw/*
 data/interim/*
 data/processed/*
 !data/*/.gitkeep
+
+.coverage*
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+dist/
+submission/
+TeamName_SolarScan_IITH.zip

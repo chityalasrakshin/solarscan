@@ -64,6 +64,13 @@ minimum_area_m2 = 1.0
 duplicate_iou = 0.9
 
 [roof]
+height_grid = 3
+presence_min = 0.5
+buffer_m = 120
+shade_grid = 3
+bearings = 72
+reference_bearings = 144
+provisional_loss = [0.15, 0.205, 0.311]
 height_url = "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bcbc_2023_06_30/tile_8qaURWYP6Fk.tif"
 setback_m = 0.75
 dates = ["2023-03-21", "2023-06-21", "2023-09-23", "2023-12-22"]
@@ -114,3 +121,8 @@ target_kwp = 3
 
 [validation]
 minimum_measured_roofs = 20
+
+[inputs]
+sheets = "data/validation"
+file = "hyderabad.json.gz"
+sha256 = "b3d8eee3659e1e0498ccb035fb018301b2c6bd5485fb02c875ba77ef52bb90f4"

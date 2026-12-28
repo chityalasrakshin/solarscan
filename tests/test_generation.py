@@ -4,8 +4,7 @@ from solarscan.generation import building_generation
 
 
 def test_calibration_and_weather_bounds():
-    roofs = pd.DataFrame({"usable_m2": [float("nan"), 0., 20.],
-                          "unshaded_inset_m2": [30., 0., 30.]})
+    roofs = pd.DataFrame({"usable_m2": [float("nan"), 0.0, 20.0], "unshaded_inset_m2": [30.0, 0.0, 30.0]})
     result = building_generation(roofs, [90, 110], 10, 0.5)
     assert result.annual_kwh_low.tolist() == [0, 0, 180]
     assert pd.isna(result.annual_kwh_expected[0])

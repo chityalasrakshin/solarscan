@@ -1,12 +1,11 @@
-from pathlib import Path
 import tomllib
+from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
 import pvlib
 from pyproj import CRS
 from shapely.geometry import Point
-
 
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "hyderabad.toml"
 
@@ -29,5 +28,7 @@ def test_residential_cfa_cap():
         cfa = tomllib.load(config_file)["residential_cfa"]
     first = cfa["first_band_kwp"]
     additional = cfa["last_eligible_kwp"] - first
-    assert (first * cfa["first_band_inr_per_kwp"] + additional * cfa["second_band_inr_per_kwp"]
-            == cfa["maximum_inr"])
+    assert (
+        first * cfa["first_band_inr_per_kwp"] + additional * cfa["second_band_inr_per_kwp"]
+        == cfa["maximum_inr"]
+    )

@@ -23,10 +23,11 @@ def test_sweep_preserves_open_courtyard_and_concavity():
 
 def test_calibration_rejects_unassigned_buildings_and_invalid_areas(tmp_path):
     path = tmp_path / "labels.csv"
-    rows = pd.DataFrame({"building_id": ["a", "b"], "measured_inset_m2": [10, 20],
-                         "obstructed_inset_m2": [2, 8]})
+    rows = pd.DataFrame(
+        {"building_id": ["a", "b"], "measured_inset_m2": [10, 20], "obstructed_inset_m2": [2, 8]}
+    )
     rows.to_csv(path, index=False)
-    assert obstruction_fraction(path, {"a", "b"}) == pytest.approx(.3)
+    assert obstruction_fraction(path, {"a", "b"}) == pytest.approx(0.3)
     with pytest.raises(ValueError):
         obstruction_fraction(path, {"a", "c"})
     rows.loc[0, "obstructed_inset_m2"] = 12
@@ -37,10 +38,17 @@ def test_calibration_rejects_unassigned_buildings_and_invalid_areas(tmp_path):
 
 def test_paired_reserve_requires_recorded_reason(tmp_path):
     path = tmp_path / "survey.csv"
-    rows = pd.DataFrame(dict(assigned_id=["a"], building_id=["b"], notes=["access denied"],
-                             measured_inset_m2=[10], obstructed_inset_m2=[2]))
+    rows = pd.DataFrame(
+        {
+            "assigned_id": ["a"],
+            "building_id": ["b"],
+            "notes": ["access denied"],
+            "measured_inset_m2": [10],
+            "obstructed_inset_m2": [2],
+        }
+    )
     rows.to_csv(path, index=False)
-    assert obstruction_fraction(path, {"a": "b"}) == pytest.approx(.2)
+    assert obstruction_fraction(path, {"a": "b"}) == pytest.approx(0.2)
     with pytest.raises(ValueError):
         obstruction_fraction(path, {"a": "c"})
     rows.assign(notes="").to_csv(path, index=False)
