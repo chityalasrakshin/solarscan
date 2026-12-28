@@ -38,3 +38,13 @@ and record the reason in `notes`. Measure the actual roof. If the reserve
 also fails, log both attempts and leave that slot pending for a revised
 sampling plan. Retain the blank templates and the field log. Report any
 nonresponse and substitutions alongside eventual validation metrics.
+
+## Score the survey
+
+Run from a clean checkout with completed copies kept outside the repository.
+
+~~~sh
+uv run --locked solarscan --calibration path/to/calibration.csv --validation path/to/validation.csv
+~~~
+
+Either flag works independently. A complete calibration replaces all three RID proxy values. Without it, reported technical values stay provisional. The validation flag never changes model parameters. See data/processed/validation.json for the measured count, nonresponse, reserve use, MAE, MAPE and bias. Positive bias means the footprint is too large on average. The hand-measurement comparison concerns gross horizontal area, not usable area or output. Keep names, addresses, photographs and personal bill details out of the submission.

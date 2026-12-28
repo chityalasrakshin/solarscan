@@ -331,3 +331,30 @@ has only been inspected visually.
 > uv run --locked pytest -q
 45 passed in 2.66s
 ~~~
+
+## Submission extension · 2026-12-28
+
+This section supersedes historical phase summaries. Phase 0A remains CLOSED.
+[Public map](https://chityalasrakshin.github.io/solarscan/) and [low-data list](https://chityalasrakshin.github.io/solarscan/lite.html) deployed through Actions. No local imagery key is published. Reviewed the methods, reconciled the hourly radiation components, integrated annual shading with outside neighbours, and added RID-based provisional estimates and ranked exports. Historical wards 98 and 97 rebuilt from locked extracts. The first release clean clone passed 51 tests with 82.33% line coverage.
+
+~~~text
+> uv run --locked solarscan
+Specific yield 1452.00, Atlas 1588, difference -136.00 kWh/kWp/year (-8.56%)
+Buildings 1967, scenario rows 7868, ranked 7680
+> uv run --locked python scripts/browser.py https://chityalasrakshin.github.io/solarscan/
+1440 65.25MWp initial bytes 4505220
+390 65.25MWp initial bytes 4505220
+Browser checks passed https://chityalasrakshin.github.io/solarscan/
+~~~
+
+[Checks](docs/RELEASE_CHECKS.md) · [Results](docs/RESULTS.md) · [Judging](docs/JUDGING.md) · [Pitch script](docs/DEMO.md)
+
+Phase 7 remains open. Supply the 24 calibration pairs and at least 20 independent validation areas in separate copies, then regenerate outputs and dated presentation materials. TeamName remains a placeholder. No competition submission was made.
+
+Final release checks, 2026-12-28. Added financial guardrails and an audit CSV of exterior heights. The archive build used a new checkout with both survey templates unfilled. [Method note](docs/deliverables/F-Method.pdf) · [Pitch](docs/deliverables/G-Pitch.pptx). The narrated three-minute video is in the local submission ZIP.
+
+~~~text
+> uv run --locked pytest -q --cov=solarscan --cov-fail-under=80
+Required test coverage of 80% reached. Total coverage: 83.20%
+57 passed in 29.86s
+~~~

@@ -55,8 +55,11 @@ Accuracy and compute (required evidence)
 Beyond the baseline (innovation)
 - Height-based 3D shading, and a low/expected/high uncertainty range per building.
 
-## Out of scope
-Slide deck, demo video, method-note writing, submission ZIP, user accounts, chat features.
+## Submission extension requested 2026-12-28
+Include the two-page method note, five-slide pitch, demo script, video and named ZIP from
+the original brief. Until separate calibration is available, an explicit literature-based
+scenario may be published as provisional. Independent validation remains mandatory.
+User accounts and chat features remain out of scope.
 
 ## Done means
 One documented command rebuilds all outputs from raw data; tests pass; the same pipeline

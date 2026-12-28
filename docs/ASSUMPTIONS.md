@@ -1,6 +1,6 @@
 # Hyderabad configuration evidence
 
-All sources accessed 2026-12-26. Machine-readable inputs are in
+Baseline access on 2026-12-26. Release review on 2026-12-28. See [METHODS](METHODS.md) for the reviewed sources and decisions. Machine-readable inputs are in
 [hyderabad.toml](../config/hyderabad.toml). Currency is INR.
 
 | Config section | Value and intended use | Primary evidence |
@@ -41,27 +41,18 @@ Accessed 2026-12-26. The 0.75 m inward strip is a modelling choice using
 the published access-path width as a proxy around every edge and courtyard.
 Actual access layouts vary. [Grid-connected rooftop technical requirements](https://www.bsesdelhi.com/documents/55701/92597/Technical_Requirements_for_Grid_Connected_RTSPV_Systems_R0.pdf/beebf798-ca5f-3952-5812-313556eb65e6?t=1510321384917#page=19)
 
-Sample Google building_height at one interior point per footprint. Replace
-missing or nonpositive pixels with the median of positive ward samples and
-flag them. Roofs are horizontal prisms on level ground. Model only the
-Phase 1 footprint inventory. The edge flag covers receivers within the
-longest modelled shadow distance of the ward boundary. Taller external
-buildings, trees, roof equipment and sloping terrain can alter exposure.
-[Google Research height product](https://sites.research.google/gr/open-buildings/temporal/)
+Height and shade settings updated 2026-12-28. The 3 × 3 height and shade grids use cell centres within each bounding rectangle that fall inside the footprint and inset respectively. Narrow remnants fall back to an interior point. Use the median positive height where presence ≥ 0.5, a project screen on an uncalibrated score. Flag missing values and substitute the positive ward median. [Google product guidance](https://sites.research.google/gr/open-buildings/temporal/) and [band definitions](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1).
 
-The configured 2023 March, June, September and December dates and 09:00,
-12:00 and 15:00 local times sample seasonal and daily geometry. Use pvlib
-at a ward interior point and correct azimuth for grid convergence. Take the
-equal-weight mean of the unioned shadow area on each inset. This geometric
-exposure proxy has no cloud or irradiance weighting. [pvlib solar position](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.solarposition.get_solarposition.html)
+The 120 m buffer and ray cutoff are computational choices. Longer low-sun paths and the exterior portions of clipped buildings may be missed. Include external casters in geometry, exclude them from totals. Use 72 grid bearings (5 degrees), checked against 144. Direct POA obscured divided by total POA supplies the equivalent loss. The four configured dates at 09, 12 and 15 IST remain inspection snapshots with exact prism sweeps. [Annual shadow method context](https://www.mdpi.com/2624-6511/3/3/45) and [pvlib position](https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.solarposition.get_solarposition.html). These numerical settings are project decisions, not requirements in the sources.
+
+Provisional equivalent losses are 0.15, 0.205 and 0.311. See [RID §4.3](https://www.mdpi.com/2072-4292/14/10/2299), accessed 2026-12-28, and [transfer limits](METHODS.md). Apply the central loss to remaining solar-equivalent area. Calibration replaces all three values.
 
 Project sampling choices are four equal-count footprint-size groups, six
 buildings per group per set, and seed 23. Exclude collapsed insets and
 buildings within one setback of the boundary from field selection. Estimate
 the obstruction fraction from the mean of the calibration roofs' blocked
 shares. Apply it to the mean unshaded inset, assuming obstructions occupy
-the same share of sunlit and shaded areas. Until labels arrive, report the
-unshaded inset and flag positive areas pending calibration.
+the same share of sunlit and shaded areas. Use provisional values until the full calibration set arrives.
 [Stratified group sampling](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.sample.html)
 
 ## Phase 3 generation assumptions
@@ -87,17 +78,11 @@ The model applies the pvlib PVWatts default component losses with additional
 shading loss configured at zero because the roof area already includes shading.
 Roof shading enters
 capacity through the Phase 2 usable area. Divide by 10 square metres per kWp.
-[NREL PVWatts technical reference](https://docs.nrel.gov/docs/fy14osti/62641.pdf),
+[NREL PVWatts technical reference](https://docs.nlr.gov/docs/fy14osti/62641.pdf),
 [PVWatts parameters](https://developer.nrel.gov/docs/solar/pvwatts/v6/),
 [MNRE rooftop FAQ, section 1.3](https://api.solarrooftop.gov.in/pdf/faq_new.pdf#page=3)
 
-Low, expected and high use the minimum, arithmetic mean and maximum annual
-specific yields in the configured years. These scenarios capture sampled
-weather variation. Until obstruction labels arrive, the low bound assumes
-all remaining area is blocked, the high bound assumes none is blocked, and
-the expected value is missing. After calibration all three use the estimated
-usable area. These bounds omit model and footprint error. Multiply each
-annual AC estimate by the configured CEA grid factor for avoided operational CO2.
+Low and high combine minimum and maximum annual specific yields with the largest and smallest configured obstacle losses. Expected combines arithmetic means of annual yield with the central loss. After calibration, only weather varies. Multiply AC by the CEA factor. The provisional range omits geometric and model uncertainty.
 
 The independent reference is 1588 kWh/kWp/year at the configured point.
 The source register gives the pixel lookup. The Atlas uses its own multi-year
@@ -132,10 +117,7 @@ and [Telangana Gruha Jyothi](https://mulugu.telangana.gov.in/scheme/gruha-jyothi
 All current footprints have unknown use. Domestic bill comparisons for these
 roofs are conditional on domestic service. Assign zero CFA unless residential
 use and individual CFA eligibility are both confirmed. Known non-domestic
-uses require a separate tariff. For roofs awaiting calibration, the output
-shows the payback conditional on the unobstructed capacity ceiling and flags
-the sizing basis. A ceiling-based payback is neither a measured value nor a
-bound on payback years. Rank expected-capacity simple paybacks within each
+uses require a separate tariff. Use the provisional central estimate before calibration. The separate if_eligible columns describe a hypothetical approved account and do not affect ranks. Rank expected-capacity simple paybacks within each
 load scenario, shortest first, sharing ranks across ties.
 
 ## Phase 4 audit evidence, 2026-12-26
@@ -171,7 +153,7 @@ INR 257 per month. For an eligible 3 kWp installation this gives
 [TGERC settlement proceeding](https://www.tgerc.telangana.gov.in/file_upload/uploads/Regulations/Final/tserc/2025/Proceeding%20Solar.pdf)
 and [MNRE residential CFA schedule](https://mnre.gov.in/static/uploads/2025/07/fa89c9df8a171d9bfb30e3c7124fd12e.pdf#page=6).
 
-### Investigating the Atlas yield gap
+### Historical baseline before the closure correction
 
 For the same Ameerpet point, the three-year mean annual POWER horizontal
 irradiation is 1,831.52 kWh/m². The production transposition gives
@@ -187,7 +169,7 @@ horizontal irradiation in 2022, 2023 and 2024, respectively. As a sensitivity
 check, recomputing diffuse as max(0, GHI − horizontal direct) with the same
 weather and equipment gives 1,460.55, 1,481.13 and 1,414.52 kWh/kWp.
 The resulting mean of 1,452.06 still falls below the Atlas value of 1,588.
-Production retains the supplied POWER components. Roof area, subsidy and
+That baseline is superseded. The release uses closure and limits direct horizontal energy to GHI. See RESULTS. Roof area, subsidy and
 survey measurements do not enter this per-kWp calculation.
 
 The Atlas raster represents a long-term, optimum-tilt system using Solargis
@@ -217,11 +199,10 @@ assumptions above.
 
 The [OpenStreetMap context extract](SOURCES.md#explorer-basemap-and-typography-2026-12-26)
 covers the two configured historical wards. Outside that viewport the
-street and name layers have limited coverage. Surrounding Microsoft
-footprints extend by one ward extent on each side within the source tile.
+street and name layers have limited coverage. Surrounding Microsoft footprints now use the configured buffer.
 Solar shading uses the existing dates, times and heights from the roof
 model. The viewer divides shaded area by inset area, treating empty insets
-as unavailable. The mean layer averages all sampled positions. The
+as unavailable. The annual layer shows the direct loss as a share of total incident irradiation. The
 specific-yield chart shows monthly means from the configured POWER years.
 Capacity, generation and payback colours use the five empirical quartile
 breakpoints including minimum and maximum, merging repeated values. Shade

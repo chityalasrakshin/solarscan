@@ -87,3 +87,9 @@ The app requests tiles interactively for visual context. Solar calculations
 use the registered footprint, height and weather inputs. The provider
 describes typical resolution for India. Local resolution, dates and roof
 alignment in Ameerpet are unverified.
+
+## Release extracts · 2026-12-28
+
+The active footprint source is Microsoft. The historic alternatives table records access probes. [Microsoft licence](https://github.com/microsoft/GlobalMLBuildingFootprints#license) and [redistribution text](../web/CDLA-Permissive-2.0.txt). Street, place and historical boundary layers carry OpenStreetMap attribution and ODbL terms. Keep these layers and licences with redistribution. Community Data License Agreement text accompanies the shared building data. Google Research's Open Buildings Temporal height samples are filtered and aggregated under CC BY 4.0. POWER inputs from NASA LaRC cover identical years in both wards. Global Solar Atlas reference pixels are the project lookups of December 26. Only the recorded values are used. See [review](METHODS.md) for the December 28 source checks.
+
+The two compressed extracts in data/extracts contain the selected DataMeet feature, a bounded Microsoft WKB and FID subset, presence-screened Google height medians or null, and numeric POWER arrays in the order declared by generation.UNITS. Hours are successive UTC hours starting January 1. Each config pins the SHA-256 of uncompressed JSON. Snapshot settings prevent accidental cross-ward reuse. The CLI can regenerate the subsets from the cited providers. Raw citywide data, satellite tiles, credentials and field observations are excluded.
