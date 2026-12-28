@@ -55,6 +55,24 @@ def test_bad_configuration(tmp_path):
         read(dict(CFG, inputs=dict(CFG["inputs"], sha256="bad")))
 
 
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("0.675", "nan"),
+        ("2.57", "-2.57"),
+        ("0.205", "0.99"),
+        ("1.95", "-1.95"),
+        ("target_kwp = 3", "target_kwp = 4"),
+        ("height_grid = 3", "height_grid = 0"),
+    ],
+)
+def test_guardrails(tmp_path, old, new):
+    file = tmp_path / "invalid.toml"
+    file.write_text((ROOT / "config/hyderabad.toml").read_text().replace(old, new))
+    with pytest.raises(ValueError):
+        rebuild.load(file)
+
+
 def test_blank_survey():
     sheet = pd.read_csv(ROOT / "data/validation/hand_measurements_template.csv", dtype={"notes": "string"})
     reserves = pd.DataFrame(

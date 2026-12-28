@@ -137,8 +137,12 @@ def run(cfg: Settings, labels: Path | None, inventory: tuple, light: tuple, benc
     roofs["height_defaulted"] = ~valid
     roofs["height_m"] = roofs.height_m.fillna(median)
     heights = roofs.height_m.to_numpy()
+    external = outside[["building_id", "height_m"]].copy()
+    external["height_defaulted"] = external.height_m.isna()
+    external["height_m"] = external.height_m.fillna(median)
+    external.to_csv(out / "outside_heights.csv", index=False)
     casters = np.concatenate([roofs.geometry.array, outside.geometry.array])
-    z = np.r_[heights, outside.height_m.fillna(median).to_numpy()]
+    z = np.r_[heights, external.height_m.to_numpy()]
     interiors = roofs.buffer(-settings["setback_m"])
     roofs["inset_m2"] = interiors.area
     location = ward.to_crs(4326).representative_point().iloc[0]
