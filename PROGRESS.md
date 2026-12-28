@@ -366,3 +366,15 @@ Word pages 2
 5 slides exported from PowerPoint
 Decoded QR https://chityalasrakshin.github.io/solarscan/
 ~~~
+
+Demo revision, 2026-12-28. Recorded the [live map](https://chityalasrakshin.github.io/solarscan/) in Edge, including a search for 551904, camera rotation, December shade, Telugu advice, changes to usage and a real top-50 download. The [shot list](docs/DEMO.md) includes the synthetic English narration. The closing QR screen has no speech. The MP4 stays in the local submission folder and ZIP. Its optional [English captions](docs/deliverables/G-Demo.srt) are also available separately. The project estimates and pending measurements are unchanged.
+
+~~~text
+Duration: 00:03:00.00
+1920x1080, 30 fps, H.264, 5400 decoded frames
+AAC stereo 48000 Hz, -16.8 LUFS integrated, -1.5 dB true peak
+Same caption text and times True 54
+Decoded closing QR https://chityalasrakshin.github.io/solarscan/
+~~~
+
+The live and packaged medium-scenario shortlists agree on all 50 building IDs in order and all displayed paybacks. Unrounded paybacks differ by at most 2.39 × 10⁻¹⁰ years in these exports.

@@ -1,75 +1,67 @@
-# G · SolarScan demo script and shot list
+# SolarScan demo script and shot list
 
-Three minutes. Each shot lasts fifteen seconds. The recording uses a synthetic English narration and the local release build. All displayed results are provisional.
+The three-minute film follows [the live map](https://chityalasrakshin.github.io/solarscan/) from one roof to a ward shortlist. The map uses the historical 2018 boundary for Ward 98. All estimates are provisional.
 
-## 00:00 · Ward overview in 3D
+The recording uses real browser interactions on GitHub Pages. The edit adds a visible pointer traced from the mouse path, click cues, highlights, camera moves and illustrations from the pitch. The synthetic English narration ends as the CSV downloads. The final link stays on screen without narration. Optional English captions are embedded in the MP4 and supplied as a separate SRT.
 
-Where should a ward officer start?
+## 00:00–00:17 · One household in Ameerpet
 
-A single electricity bill tells you very little about a whole neighbourhood. Solar Scan starts with a map of nineteen hundred and sixty seven buildings in historical Ameerpet, Hyderabad.
+Open on the neighbourhood model from the pitch. Dissolve into the live map and move over roofs to reveal their capacity.
 
-## 00:15 · Switch to generation, then point to the totals
+> If you were putting solar panels on your roof, how many would you actually need? Let's take one building in Ameerpet, Hyderabad, and see what difference the neighbours, and your electricity bill, make to that answer.
 
-65.25 MWp   /   94.75 GWh per year
+## 00:17–00:36 · Read the ward estimate
 
-These provisional full roof estimates add up to about sixty five megawatts of capacity and ninety five gigawatt hours a year. Actual installations depend on roof access, safety, and demand.
+Point to the building count, hover over the monthly yield chart and select Generation. Highlight the estimated 94.75 GWh per year. Switch to the overhead view.
 
-## 00:30 · Open the method panel
+> This is SolarScan. Each coloured shape is one of the nineteen hundred and sixty-seven roofs we've mapped here. I'll switch to generation. If we used all the available space, these roofs could produce about ninety-five gigawatt hours a year.
 
-A German study supplies a provisional obstacle factor
+## 00:36–00:55 · Find a roof
 
-We inset each footprint and allow for rooftop equipment. A published study suggests a twenty point five percent discount. Local surveys will replace this assumption, which may differ in Hyderabad.
+Type 551904, press Enter and follow the map to the cyan building. Point to the mapped area of 81.26 m².
 
-## 00:45 · Search for 551904 and inspect its roof
+> Now, let's find our building. I'll type the last six digits. Five five one, nine zero four. See that small roof in the middle? From above, it looks like there's plenty of room. It's about eighty-one square metres.
 
-81.26 m² of roof   /   32.75 m² of usable equivalent area
+## 00:55–01:13 · Look behind the neighbours
 
-Try this building. A roof of eighty one square metres becomes about thirty three equivalent sunny square metres. Notice how the surrounding buildings rise above the selected roof.
+Switch to 3D and rotate the block. The cutaway marks the same roof in orange. Compare the estimated heights of 6 m and 16.25 m. Select Shade and highlight the annual loss of 26.99%.
 
-## 01:00 · Show annual loss and a December snapshot
+> But look what happens when I tilt the map. The roof is just six metres high. Next door, it's over sixteen. Over the course of a year, we estimate those taller buildings block about twenty-seven percent of the sunlight this roof would get.
 
-26.99% estimated annual loss from shade
+## 01:13–01:33 · Compare winter shade with the annual estimate
 
-The annual view weights direct sunlight by the weather over three years. We trace shadows from taller neighbours, even across the ward boundary. A December snapshot shows a single moment.
+Select 22 December 2023. Move from 09:00 to 12:00 IST and return to Annual shade loss. The selected inset stays almost fully shaded at both times (100% and 99.96%). Other roof colours change more noticeably. The annual figure measures the energy lost to shade across the weather record.
 
-## 01:15 · Return to capacity and show the household estimate
+> Here's a morning in December. Watch the shadow change as I move forward to noon. For the annual estimate, we use three years of hourly weather. That way, shade on a bright afternoon counts more than shade on a cloudy one.
 
-3.27 kWp roof potential   /   2 kWp household scenario
+## 01:33–01:53 · Calculate usable area
 
-This roof could support about three point three kilowatts. A household using two hundred and fifty units a month might consider two kilowatts, generating around twenty nine hundred units a year.
+Switch back to Capacity. Reveal the steps from the 81.26 m² footprint to 56.42 m² inside the setback, 41.19 equivalent m² after shade and 32.75 equivalent m² after the provisional obstruction allowance. The model gives 3.27 kWp.
 
-## 01:30 · Scroll to the homeowner guide
+> We also leave room around the edges, and make an allowance for things like water tanks. That allowance still needs checking on site. We're left with the equivalent of nearly thirty-three square metres in full sun. Enough for a little over three kilowatts.
 
-5.74 years without subsidy   /   2.30 if eligible
+## 01:53–02:12 · Use a household bill
 
-We compare monthly domestic bills before and after solar, and credit surplus separately. Estimated payback is just under six years. Residential subsidy could shorten that, but eligibility needs confirmation.
+Show the medium scenario. Scroll to the English guide and highlight the estimate of 2,904 units a year. Bring in the panel illustration and compare the benchmark cost with annual savings and surplus credits. Simple payback is 5.74 years without subsidy.
 
-## 01:45 · Select Telugu, then switch household load
+> So, should we fill the roof? Suppose your bill shows two hundred and fifty units a month. Let's try a smaller system. At two kilowatts, you'd generate around twenty-nine hundred units a year. Our estimated payback is just under six years, without a subsidy.
 
-Advice follows the household scenario
+## 02:12–02:32 · Change eligibility, language and usage
 
-The same figures are available in Telugu. Change the household load and the system size and savings update together. Compare the estimate with your bills and an installer quote.
+Show the conditional 2.30-year payback for an eligible household receiving ₹60,000. Switch the guide to Telugu and select High. Highlight the new 3 kWp suggestion for 400 units per month.
 
-## 02:00 · Reset to medium load and open the ranked list
+> If you qualify for the residential subsidy, that could come down to a little over two years. You can read the same advice in Telugu. And if I change the monthly use to four hundred units, watch the suggested size go up to three kilowatts.
 
-1,920 ranked roofs   /   47 below the size threshold
+## 02:32–02:49 · Shortlist site visits
 
-For an officer, the payback list suggests where to start outreach. It excludes systems under one kilowatt. Tied estimates are common because different roofs can serve the same household.
+Restore Medium, reset the map, choose Payback and open Top 50. Scroll past tied results. Close the list, open Export data and choose the top-50 CSV.
 
-## 02:15 · Open the export dialog
+> Now imagine you're planning site visits across the ward. I'll put the bill back to two hundred and fifty units, and open the payback list. Here's the shortlist. Quite a few roofs have the same payback, so I'd check access and speak to the residents before choosing one.
 
-Download the shortlist or the whole inventory
+## 02:49–03:00 · Download and try the app
 
-Download the first fifty results, or take every roof into a spreadsheet or mapping tool. The same code also ran on sixteen hundred and fifty one buildings in neighbouring Somajiguda.
+Show the CSV and GeoJSON options, then hold the QR code and link. The downloaded medium-scenario CSV contains 50 rows. At least 20 independent human measurements are still needed to check roof area.
 
-## 02:30 · Highlight a month on the yield chart
+## Credits
 
-1,452 versus 1,588 kWh per kWp per year
-
-The weather model gives fourteen hundred and fifty two units per kilowatt each year. That's eight point six percent below Global Solar Atlas. Different weather periods and system assumptions still matter.
-
-## 02:45 · Fit the ward and return to the 3D view
-
-Next check   /   independent roof measurements
-
-These results help plan site visits. We still need at least twenty hand measured roofs for independent error checks, and a separate sample for calibration. Both survey sheets are ready.
+The 3D views use Microsoft Global ML Building Footprints and Google Research Open Buildings Temporal height estimates. Boundary and streets derive from DataMeet and © OpenStreetMap contributors. The local model uses illustrative lighting. The solar rack illustrates a system and does not specify a panel layout. See the [source register](https://github.com/chityalasrakshin/solarscan/blob/main/docs/SOURCES.md) and [assumptions](https://github.com/chityalasrakshin/solarscan/blob/main/docs/ASSUMPTIONS.md) for data licences, the RID obstruction study, weather inputs and the tariff model.

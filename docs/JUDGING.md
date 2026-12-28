@@ -10,7 +10,7 @@ Use the [public explorer](https://chityalasrakshin.github.io/solarscan/) or [low
 | D | D/recommendations.csv, METHODS.md and RESULTS.md with a shade benchmark and gross-area baseline |
 | E | E/index.html, E/data/summary.json, full CSV and GeoJSON and four top-50 CSVs. Medium = scenario-3. Use the public link or serve E over HTTP |
 | F | F/F-Method.pdf, its editable Word copy, yield_comparison.json and validation.json. Gross-area errors await at least 20 human observations |
-| G | G/G-Pitch.pptx, five-slide PDF, DEMO.md and G-Demo.mp4 (180 seconds, English synthetic narration) |
+| G | G/G-Pitch.pptx, five-slide PDF, DEMO.md and G-Demo.mp4 (180 seconds, live site recording with synthetic English narration and optional G-Demo.srt captions) |
 
 | Judging criterion | Weight | How to check |
 |---|---:|---|
