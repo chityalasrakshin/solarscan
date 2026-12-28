@@ -3,6 +3,10 @@
   src: url(vendor/fonts/Manrope.ttf);
   font-weight: 200 800;
 }
+#status, #capacityLabel { color: #ffbf82; }
+#feedback:not(:empty) { z-index: 5; }
+#legend strong { line-height: 1.25; }
+#advice:lang(te) { font: 16px/1.8 system-ui, sans-serif; }
 @font-face {
   font-family: Symbols;
   src: url(vendor/fonts/Symbols.ttf);
@@ -675,7 +679,7 @@ dialog .close {
     width: 100%;
   }
   main {
-    --sheet: 135px;
+    --sheet: 148px;
   }
   aside {
     inset: auto 0 0;

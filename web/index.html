@@ -32,7 +32,8 @@
       </button>
     </header>
     <main>
-      <div id="map" aria-label="Interactive rooftop solar map"></div>
+      <noscript>Enable JavaScript to explore the ward.</noscript>
+      <div id="map" role="region" aria-label="Interactive rooftop solar map"></div>
       <div id="tools">
         <div id="layers" class="float" role="group" aria-label="Map layers">
           <button data-layer="capacity" aria-pressed="true"><i>solar_power</i>Capacity</button>
@@ -121,7 +122,7 @@
               <button class="back"><i>arrow_back</i>Ward overview</button>
               <button id="inspect">Details <i>keyboard_arrow_up</i></button>
             </div>
-            <h1 id="selection"></h1>
+            <h1 id="selection" aria-live="polite"></h1>
             <p class="sub" id="status"></p>
             <dl id="facts"></dl>
             <div id="homeowner" class="block">
@@ -132,7 +133,7 @@
                   <option value="telugu">తెలుగు</option>
                 </select>
               </div>
-              <p id="advice"></p>
+              <p id="advice" aria-live="polite"></p>
             </div>
           </section>
           <section id="household" class="block">
@@ -172,25 +173,28 @@
       <p id="explanation"></p>
       <p>
         Heights come from Google Research Open Buildings Temporal (CC BY 4.0). Missing values use the ward
-        median. Shade shows the fraction of inset roof area shaded by taller buildings inside the ward at
-        sampled sun positions.
+        median. Annual shade measures lost direct sunlight relative to all tilted irradiation. The annual model includes neighbours within 120 m.
+        Dated views show geometric shade at that instant.
       </p>
       <p>
         Monthly specific yield uses NASA POWER weather and pvlib. Household loads are scenarios. Unknown
-        building use receives no residential subsidy.
+        building use receives no residential subsidy. Payback uses FY 2026–27 domestic base charges, monthly netting, ₹2.57 per surplus unit and MNRE benchmark costs. Actual bills and eligibility vary.
       </p>
       <p>
         Boundary adapted from DataMeet (CC BY 4.0). Boundary and
         <a href="streets.geojson" download>street data</a> ©
         <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Clipped
-        Microsoft Global ML Building Footprints (CDLA Permissive 2.0).
+        Microsoft Global ML Building Footprints (<a href="CDLA-Permissive-2.0.txt">CDLA Permissive 2.0</a>).
       </p>
+      <a href="https://www.mdpi.com/2072-4292/14/10/2299">RID</a> ·
+      <a href="https://github.com/chityalasrakshin/solarscan/blob/main/docs/METHODS.md">Methods and sources</a> ·
       <a href="vendor/maplibre/LICENSE.txt">MapLibre</a> · <a href="vendor/fonts/OFL.txt">Manrope</a> ·
       <a href="vendor/fonts/Apache.txt">Material Symbols</a>
     </dialog>
     <dialog id="downloads">
       <h2>Export ward data</h2>
       <p id="downloadNote"></p>
+      <a id="top50" download>Top 50 by payback · CSV</a>
       <a id="csv" download><i>table_chart</i>CSV spreadsheet<i>download</i></a>
       <a id="geojson" download><i>data_object</i>GeoJSON map data<i>download</i></a>
     </dialog>

@@ -32,7 +32,10 @@ let layer = 'capacity',
   pending,
   conditional,
   lastScenario;
-let notification;
+let notification, inventory, currentStem, adviceVersion = 0;
+const guides = new Map();
+const provisional = () => summary.basis === 'provisional_RID';
+const basis = () => provisional() ? 'Provisional' : 'Field-calibrated estimate';
 const controls = document.querySelectorAll('[data-layer]');
 
 async function read(file) {
@@ -60,7 +63,7 @@ function overview() {
   el('ward').textContent = summary.ward.name.replace(/^Ward (\d+) (.+)$/, '$2 · Ward $1');
   el('boundary').textContent = summary.ward.name + ' · ' + summary.ward.boundary_label;
   el('count').textContent = display(summary.buildings) + ' buildings mapped';
-  el('capacityLabel').textContent = pending ? 'Capacity ceiling' : 'Expected capacity';
+  el('capacityLabel').textContent = pending ? 'Capacity ceiling' : basis() + ' capacity';
   const capacity = pending ? totals.capacity_ceiling_kwp : totals.capacity_kwp;
   el('total').innerHTML = display(capacity / 1000) + '<span>MWp</span>';
   const energy = pending ? totals.annual_kwh_high : totals.annual_kwh_expected;
@@ -75,10 +78,12 @@ function overview() {
   }
   el('basis').lastElementChild.textContent = pending
     ? 'Upper estimates · Calibration pending'
-    : 'Expected full-roof estimates';
+    : 'Full-roof estimates · Method and limits';
   el('explanation').textContent = pending
     ? 'Ward totals use the full roof capacity ceiling and high annual generation and emissions estimates. Usable space awaits field measurements of rooftop obstructions. Payback estimates based on these ceilings are conditional.'
-    : 'Ward totals use full roof capacity with calibrated obstructions. Household scenarios use the smaller of roof capacity and the target system size.';
+    : basis() + ' · Ward totals use full roof potential. We deduct ' + display(summary.obstruction * 100, '%') +
+      (provisional() ? ' for obstacles using a German study (RID). Local measurements are pending. The range combines alternative losses with weather years.' : ' using a separate field sample.') +
+      ' Household results cap the system at the target size. Check roof access, your bill and an installer quote before deciding.';
   const values = summary.monthlyYield;
   const peak = Math.max(...values);
   function showMonth(index) {
@@ -104,6 +109,7 @@ function overview() {
       new Option(name[0].toUpperCase() + name.slice(1) + ' · ' + item.load + ' kWh/month', item.name),
     );
   }
+  if (summary.scenarios.some(item => item.name === 'medium')) el('scenario').value = 'medium';
 }
 
 function mapStyle(ward) {
@@ -232,7 +238,7 @@ function paint() {
     shade: '',
     payback: conditional ? ' · conditional' : '',
   };
-  el('metric').textContent = title + suffix[layer];
+  el('metric').textContent = (provisional() ? 'Provisional · ' : 'Est. · ') + title + suffix[layer];
   el('unit').textContent = unit;
   el('ramp').style.background =
     unique.length > 1
@@ -262,10 +268,24 @@ function paint() {
   if (selected) renderDetails();
 }
 
-function renderAdvice() {
-  const language = el('language').value;
-  el('advice').lang = language === 'english' ? 'en' : 'te';
-  el('advice').textContent = buildings.get(selected).properties[language];
+async function renderAdvice() {
+  const version = ++adviceVersion;
+  const lang = el('language').value;
+  const node = el('advice');
+  const block = buildings.get(selected).block;
+  const key = currentStem + '-' + lang + '-' + block + '.json';
+  node.lang = lang === 'english' ? 'en' : 'te';
+  if (!guides.has(key)) {
+    node.textContent = lang === 'english' ? 'Loading guide…' : 'లోడ్ అవుతోంది…';
+    guides.set(key, read(key));
+  }
+  try {
+    const entries = await guides.get(key);
+    if (version === adviceVersion) node.textContent = entries[selected];
+  } catch {
+    guides.delete(key);
+    if (version === adviceVersion) node.textContent = 'Guide unavailable. Reselect roof to retry. మళ్లీ ప్రయత్నించండి.';
+  }
 }
 
 function renderDetails() {
@@ -274,19 +294,24 @@ function renderDetails() {
   el('selection').textContent = selected;
   const status = p.status.replaceAll('_', ' ');
   el('status').textContent =
-    status[0].toUpperCase() + status.slice(1) + (ceiling ? ' · Calibration pending' : '');
+    basis() + ' · ' + status[0].toUpperCase() + status.slice(1) + (ceiling ? ' · Calibration pending' : '');
   el('facts').replaceChildren();
   for (const [label, value, unit] of [
     ['Roof area', p.area_m2, ' m²'],
     [p.height_defaulted ? 'Height · ward median' : 'Height', p.height_m, ' m'],
-    [el('day').value ? 'Shade · selected time' : 'Mean shade', shade(p), '%'],
+    [el('day').value ? 'Shade · selected time' : 'Annual shade loss', shade(p), '%'],
     [
       ceiling ? 'Capacity ceiling' : 'Roof capacity',
       ceiling ? p.capacity_ceiling_kwp : p.capacity_kwp,
       ' kWp',
     ],
+    ['Usable equivalent', p.usable_m2, ' m²'],
+    ['Full roof / year', p.annual_kwh_expected, ' kWh'],
+    ['Low / year', p.annual_kwh_low, ' kWh'],
+    ['High / year', p.annual_kwh_high, ' kWh'],
     ['Scenario system', p.scenario_system_kwp, ' kWp'],
-    ['Annual generation', p.scenario_annual_kwh, ' kWh'],
+    ['Household / year', p.scenario_annual_kwh, ' kWh'],
+    ['If subsidy eligible', p.if_eligible_payback_years, ' yr'],
     [ceiling ? 'Conditional payback' : 'Simple payback', p.payback_years, ' yr'],
   ]) {
     const row = document.createElement('div');
@@ -311,6 +336,7 @@ function panel(expanded) {
   main.classList.toggle('closed', !mobile.matches && !expanded);
   main.classList.toggle('expanded', mobile.matches && expanded);
   el('toggle').setAttribute('aria-expanded', expanded);
+  el('handle').setAttribute('aria-expanded', expanded);
   el('panel').scrollTop = 0;
   map.setPadding(padding());
 }
@@ -352,9 +378,9 @@ function rankings(features) {
     el('ranking').append(li);
   }
   conditional = features.filter((f) => f.properties.status === 'ceiling_only').length;
-  el('conditional').textContent = display(conditional) + ' conditional paybacks';
+  el('conditional').textContent = basis() + ' · Domestic tariff · No subsidy assumed';
   el('rankNote').textContent = ranked.length
-    ? 'Assessed roofs, shortest payback first.'
+    ? basis() + ' · Shortest payback first. Equal household sizes often tie. IDs break ties for display.'
     : 'No assessed roofs qualify for ranking in this scenario.' +
       (conditional ? ' Conditional paybacks await obstruction calibration.' : '');
 }
@@ -364,7 +390,15 @@ async function loadScenario() {
   notify('Loading ' + item.name.replaceAll('_', ' ') + ' scenario…', false);
   el('scenario').disabled = el('export').disabled = true;
   try {
-    const { features } = await read(item.stem + '.geojson');
+    const rows = await read(item.stem + '.json');
+    if (!rows.length || rows.length !== inventory.length) throw Error('No complete roof records for this scenario.');
+    const features = rows.map((row,i) => {
+      const f = inventory[i];
+      if (f.properties.building_id !== row.building_id) throw Error('Inventory changed. Refresh the page.');
+      return {geometry:f.geometry, properties:{...f.properties,...row}, block:Math.floor(i/100)};
+    });
+    currentStem = item.stem;
+    el('top50').href = 'data/' + item.stem + '-top50.csv';
     buildings = new Map(features.map((f) => [f.properties.building_id, f]));
     rankings(features);
     paint();
@@ -475,7 +509,7 @@ function setupPanel() {
 
 function setupLayers() {
   const dates = Object.keys(samples).map((key) => key.split(' '));
-  el('day').add(new Option('Mean shade', ''));
+  el('day').add(new Option('Annual shade loss', ''));
   for (const day of new Set(dates.map((pair) => pair[0]))) {
     const [year, month, date] = day.split('-');
     el('day').add(new Option(date + ' ' + months[Number(month) - 1] + ' ' + year, day));
@@ -709,11 +743,13 @@ function setupMap() {
 }
 
 async function start() {
-  const [meta, ward, shadeSamples] = await Promise.all([
+  const [meta, ward, shadeSamples, roofs] = await Promise.all([
     read('summary.json'),
     read('ward.geojson'),
-    read('shade.json'),
+    read('shade.json'), read('inventory.json'),
   ]);
+  if (!roofs.length || !meta.scenarios.length) throw Error('No buildings available for this ward.');
+  inventory = roofs;
   summary = meta;
   samples = shadeSamples;
   overview();
@@ -723,7 +759,7 @@ async function start() {
     style: mapStyle(ward),
     center: wardBounds.getCenter(),
     zoom: 15,
-    canvasContextAttributes: { antialias: true },
+    canvasContextAttributes: { antialias: !mobile.matches },
     attributionControl: false,
   });
   await map.once('load');
@@ -753,6 +789,7 @@ async function start() {
   setupMap();
   setupImagery();
   setupPanel();
+  document.querySelectorAll('i').forEach(icon => icon.setAttribute('aria-hidden','true'));
   search();
   await loadScenario();
   if (new URLSearchParams(location.search).get('view') === 'satellite') el('satellite').click();
